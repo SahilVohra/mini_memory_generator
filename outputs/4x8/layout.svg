@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="948" height="302" viewBox="0 0 948.00 301.53">
+  <title>Mini memory layout (4x8)</title>
+  <rect x="0" y="0" width="948.00" height="301.53" fill="#ffffff"/>
+  <rect data-name="bitcell_r0_c0" data-layer="bitcell" x="50.97" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c1" data-layer="bitcell" x="162.20" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c2" data-layer="bitcell" x="273.44" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c3" data-layer="bitcell" x="384.67" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c4" data-layer="bitcell" x="495.91" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c5" data-layer="bitcell" x="607.15" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c6" data-layer="bitcell" x="718.38" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r0_c7" data-layer="bitcell" x="829.62" y="215.82" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c0" data-layer="bitcell" x="50.97" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c1" data-layer="bitcell" x="162.20" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c2" data-layer="bitcell" x="273.44" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c3" data-layer="bitcell" x="384.67" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c4" data-layer="bitcell" x="495.91" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c5" data-layer="bitcell" x="607.15" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c6" data-layer="bitcell" x="718.38" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r1_c7" data-layer="bitcell" x="829.62" y="172.00" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c0" data-layer="bitcell" x="50.97" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c1" data-layer="bitcell" x="162.20" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c2" data-layer="bitcell" x="273.44" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c3" data-layer="bitcell" x="384.67" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c4" data-layer="bitcell" x="495.91" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c5" data-layer="bitcell" x="607.15" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c6" data-layer="bitcell" x="718.38" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r2_c7" data-layer="bitcell" x="829.62" y="128.18" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c0" data-layer="bitcell" x="50.97" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c1" data-layer="bitcell" x="162.20" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c2" data-layer="bitcell" x="273.44" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c3" data-layer="bitcell" x="384.67" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c4" data-layer="bitcell" x="495.91" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c5" data-layer="bitcell" x="607.15" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c6" data-layer="bitcell" x="718.38" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="bitcell_r3_c7" data-layer="bitcell" x="829.62" y="84.36" width="67.42" height="33.71" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <rect data-name="wordline_4" data-layer="metal1" x="24.00" y="229.30" width="900.00" height="6.74" fill="#fdae6b" fill-opacity="0.75" stroke="#d94801" stroke-width="1"/>
+  <rect data-name="wordline_3" data-layer="metal1" x="24.00" y="185.48" width="900.00" height="6.74" fill="#fdae6b" fill-opacity="0.75" stroke="#d94801" stroke-width="1"/>
+  <rect data-name="wordline_2" data-layer="metal1" x="24.00" y="141.66" width="900.00" height="6.74" fill="#fdae6b" fill-opacity="0.75" stroke="#d94801" stroke-width="1"/>
+  <rect data-name="wordline_1" data-layer="metal1" x="24.00" y="97.84" width="900.00" height="6.74" fill="#fdae6b" fill-opacity="0.75" stroke="#d94801" stroke-width="1"/>
+  <rect data-name="bitline_1" data-layer="metal2" x="34.11" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_1" data-layer="metal2" x="128.49" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_2" data-layer="metal2" x="145.35" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_2" data-layer="metal2" x="239.73" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_3" data-layer="metal2" x="256.58" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_3" data-layer="metal2" x="350.97" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_4" data-layer="metal2" x="367.82" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_4" data-layer="metal2" x="462.20" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_5" data-layer="metal2" x="479.06" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_5" data-layer="metal2" x="573.44" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_6" data-layer="metal2" x="590.29" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_6" data-layer="metal2" x="684.67" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_7" data-layer="metal2" x="701.53" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_7" data-layer="metal2" x="795.91" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_8" data-layer="metal2" x="812.76" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <rect data-name="bitline_bar_8" data-layer="metal2" x="907.15" y="84.36" width="6.74" height="165.17" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <text x="29.00" y="232.67" font-family="monospace" font-size="6.0" fill="#1f2937" dominant-baseline="central">wordline_4</text>
+  <text x="29.00" y="188.85" font-family="monospace" font-size="6.0" fill="#1f2937" dominant-baseline="central">wordline_3</text>
+  <text x="29.00" y="145.03" font-family="monospace" font-size="6.0" fill="#1f2937" dominant-baseline="central">wordline_2</text>
+  <text x="29.00" y="101.21" font-family="monospace" font-size="6.0" fill="#1f2937" dominant-baseline="central">wordline_1</text>
+  <text x="37.48" y="78.36" transform="rotate(-90 37.48 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_1</text>
+  <text x="131.87" y="78.36" transform="rotate(-90 131.87 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_1</text>
+  <text x="148.72" y="78.36" transform="rotate(-90 148.72 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_2</text>
+  <text x="243.10" y="78.36" transform="rotate(-90 243.10 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_2</text>
+  <text x="259.96" y="78.36" transform="rotate(-90 259.96 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_3</text>
+  <text x="354.34" y="78.36" transform="rotate(-90 354.34 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_3</text>
+  <text x="371.19" y="78.36" transform="rotate(-90 371.19 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_4</text>
+  <text x="465.57" y="78.36" transform="rotate(-90 465.57 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_4</text>
+  <text x="482.43" y="78.36" transform="rotate(-90 482.43 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_5</text>
+  <text x="576.81" y="78.36" transform="rotate(-90 576.81 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_5</text>
+  <text x="593.66" y="78.36" transform="rotate(-90 593.66 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_6</text>
+  <text x="688.04" y="78.36" transform="rotate(-90 688.04 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_6</text>
+  <text x="704.90" y="78.36" transform="rotate(-90 704.90 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_7</text>
+  <text x="799.28" y="78.36" transform="rotate(-90 799.28 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_7</text>
+  <text x="816.13" y="78.36" transform="rotate(-90 816.13 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_8</text>
+  <text x="910.52" y="78.36" transform="rotate(-90 910.52 78.36)" font-family="monospace" font-size="6.0" fill="#1f2937" text-anchor="start" dominant-baseline="central">bitline_bar_8</text>
+  <rect x="24.00" y="283.53" width="10" height="10" fill="#9ecae1" fill-opacity="0.75" stroke="#3182bd" stroke-width="1"/>
+  <text x="40.00" y="293.53" font-family="monospace" font-size="11" fill="#333333">bitcell</text>
+  <rect x="134.00" y="283.53" width="10" height="10" fill="#fdae6b" fill-opacity="0.75" stroke="#d94801" stroke-width="1"/>
+  <text x="150.00" y="293.53" font-family="monospace" font-size="11" fill="#333333">metal1</text>
+  <rect x="244.00" y="283.53" width="10" height="10" fill="#a1d99b" fill-opacity="0.75" stroke="#238b45" stroke-width="1"/>
+  <text x="260.00" y="293.53" font-family="monospace" font-size="11" fill="#333333">metal2</text>
+</svg>

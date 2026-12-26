@@ -23,10 +23,18 @@ class Shape(TypedDict):
 
 
 def build(cfg: Config) -> list[Shape]:
-    """Generate bitcells, wordline straps, and bitline straps from a valid config."""
+    """Generate bitcells, wordline straps, and per-column bitline pairs.
+
+    Wordlines are horizontal metal1 straps named wordline_1 .. wordline_{rows},
+    numbered from the top row down.
+    Bitlines are vertical metal2 lines named bitline_1 / bitline_bar_1 ..:
+    each column owns its own pair, with bitline on the left of its bitcells
+    and bitline_bar on the right, both outside the bitcell footprint.
+    """
     shapes: list[Shape] = []
-    pitch_x = cfg.bitcell_width + cfg.min_spacing
+    pitch_x = _column_pitch(cfg)
     pitch_y = cfg.bitcell_height + cfg.min_spacing
+    edge = _edge_channel(cfg)
     array_w, array_h = array_size(cfg)
 
     for r in range(cfg.rows):
@@ -35,7 +43,7 @@ def build(cfg: Config) -> list[Shape]:
                 Shape(
                     name=f"bitcell_r{r}_c{c}",
                     layer=BITCELL_LAYER,
-                    x=c * pitch_x,
+                    x=edge + c * pitch_x,
                     y=r * pitch_y,
                     w=cfg.bitcell_width,
                     h=cfg.bitcell_height,
@@ -45,7 +53,7 @@ def build(cfg: Config) -> list[Shape]:
     for r in range(cfg.rows):
         shapes.append(
             Shape(
-                name=f"wordline_r{r}",
+                name=f"wordline_{cfg.rows - r}",
                 layer=WORDLINE_LAYER,
                 x=0.0,
                 y=r * pitch_y + (cfg.bitcell_height - cfg.metal_width) / 2,
@@ -55,24 +63,46 @@ def build(cfg: Config) -> list[Shape]:
         )
 
     for c in range(cfg.cols):
-        shapes.append(
-            Shape(
-                name=f"bitline_c{c}",
-                layer=BITLINE_LAYER,
-                x=c * pitch_x + (cfg.bitcell_width - cfg.metal_width) / 2,
-                y=0.0,
-                w=cfg.metal_width,
-                h=array_h,
+        cell_x = edge + c * pitch_x
+        for label, line_x in (
+            ("bitline", cell_x - cfg.min_spacing - cfg.metal_width),
+            ("bitline_bar", cell_x + cfg.bitcell_width + cfg.min_spacing),
+        ):
+            shapes.append(
+                Shape(
+                    name=f"{label}_{c + 1}",
+                    layer=BITLINE_LAYER,
+                    x=line_x,
+                    y=0.0,
+                    w=cfg.metal_width,
+                    h=array_h,
+                )
             )
-        )
 
     return shapes
 
 
 def array_size(cfg: Config) -> tuple[float, float]:
     """Overall width and height of the generated array (bounds for all shapes)."""
-    pitch_x = cfg.bitcell_width + cfg.min_spacing
-    pitch_y = cfg.bitcell_height + cfg.min_spacing
-    width = cfg.cols * pitch_x - cfg.min_spacing
-    height = cfg.rows * pitch_y - cfg.min_spacing
+    width = (
+        2 * _edge_channel(cfg)
+        + cfg.cols * cfg.bitcell_width
+        + (cfg.cols - 1) * _channel_width(cfg)
+    )
+    height = cfg.rows * (cfg.bitcell_height + cfg.min_spacing) - cfg.min_spacing
     return width, height
+
+
+def _channel_width(cfg: Config) -> float:
+    """Gap between adjacent bitcell columns: two metal2 lines + three spacings."""
+    return 2 * cfg.metal_width + 3 * cfg.min_spacing
+
+
+def _edge_channel(cfg: Config) -> float:
+    """Outer margin: one metal2 line + a spacing on each side."""
+    return cfg.metal_width + 2 * cfg.min_spacing
+
+
+def _column_pitch(cfg: Config) -> float:
+    """Bitcell width plus the routing channel before the next column."""
+    return cfg.bitcell_width + _channel_width(cfg)
