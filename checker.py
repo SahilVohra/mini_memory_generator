@@ -3,8 +3,9 @@
 from __future__ import annotations
 
 from collections import defaultdict
+from collections.abc import Sequence
 from itertools import combinations
-from typing import Sequence, TypedDict
+from typing import TypedDict
 
 from builder import BITCELL_LAYER, Shape, array_size
 from config import Config, Rules
@@ -59,7 +60,7 @@ def _check_min_width(shapes: Sequence[Shape], rules: Rules) -> Finding:
                 (
                     [shape["name"]],
                     f"{shape['name']} is {_fmt(shape['w'])} x {_fmt(shape['h'])} "
-                    f"(minimum width {_fmt(minimum)})",
+                    + f"(minimum width {_fmt(minimum)})",
                 )
             )
     return _finding(
@@ -88,7 +89,7 @@ def _check_min_spacing(shapes: Sequence[Shape], rules: Rules) -> Finding:
                     (
                         [a["name"], b["name"]],
                         f"{a['name']} to {b['name']} on {a['layer']} is "
-                        f"{_fmt(gap)} (minimum spacing {_fmt(minimum)})",
+                        + f"{_fmt(gap)} (minimum spacing {_fmt(minimum)})",
                     )
                 )
 
@@ -114,8 +115,8 @@ def _check_bounds(shapes: Sequence[Shape], cfg: Config, rules: Rules) -> Finding
                 (
                     [shape["name"]],
                     f"{shape['name']} ({_fmt(shape['x'])}, {_fmt(shape['y'])}, "
-                    f"{_fmt(shape['w'])} x {_fmt(shape['h'])}) exceeds array bounds "
-                    f"{_fmt(width)} x {_fmt(height)}",
+                    + f"{_fmt(shape['w'])} x {_fmt(shape['h'])}) exceeds array bounds "
+                    + f"{_fmt(width)} x {_fmt(height)}",
                 )
             )
     return _finding(
@@ -139,7 +140,7 @@ def _check_overlap(shapes: Sequence[Shape]) -> Finding:
                     (
                         [a["name"], b["name"]],
                         f"{a['name']} overlaps {b['name']} on {layer} by "
-                        f"{_fmt(overlap_x)} x {_fmt(overlap_y)}",
+                        + f"{_fmt(overlap_x)} x {_fmt(overlap_y)}",
                     )
                 )
 
@@ -162,7 +163,7 @@ def _check_metal_over_bitcell(shapes: Sequence[Shape]) -> Finding:
                     (
                         [metal["name"], cell["name"]],
                         f"{metal['name']} overlaps {cell['name']} by "
-                        f"{_fmt(overlap_x)} x {_fmt(overlap_y)}",
+                        + f"{_fmt(overlap_x)} x {_fmt(overlap_y)}",
                     )
                 )
     return _finding(
@@ -190,8 +191,8 @@ def _check_max_current_per_width(
                 (
                     [shape["name"]],
                     f"{shape['name']} on {shape['layer']} carries {_fmt(current)} "
-                    f"over width {_fmt(width)} ({_fmt(density)} per width, "
-                    f"layer limit {_fmt(limit)})",
+                    + f"over width {_fmt(width)} ({_fmt(density)} per width, "
+                    + f"layer limit {_fmt(limit)})",
                 )
             )
     return _finding(

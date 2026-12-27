@@ -8,7 +8,7 @@ template as the fallback.
 
 from __future__ import annotations
 
-from typing import Sequence
+from collections.abc import Sequence
 
 from checker import Finding
 from config import Config, Rules
@@ -43,9 +43,10 @@ def format_summary(cfg: Config, rules: Rules, findings: Sequence[Finding]) -> st
         lines.append(f"- {finding['rule']}: {hint}.")
     lines.append(
         f"- Current values: rows={cfg.rows}, cols={cfg.cols}, "
-        f"bitcell={cfg.bitcell_width} x {cfg.bitcell_height}, "
-        f"metal_width={cfg.metal_width}, min_width={rules.min_width}, "
-        f"min_spacing={rules.min_spacing}, wordline_current={cfg.wordline_current}, "
-        f"bitline_current={cfg.bitline_current}."
+        + f"bitcell={cfg.bitcell_width} x {cfg.bitcell_height}, "
+        + f"metal_width={cfg.metal_width}, min_width={rules.min_width}, "
+        + f"min_spacing={rules.min_spacing}, "
+        + f"wordline_current={cfg.wordline_current}, "
+        + f"bitline_current={cfg.bitline_current}."
     )
     return "\n".join(lines)

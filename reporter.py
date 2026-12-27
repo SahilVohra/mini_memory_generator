@@ -4,9 +4,9 @@ from __future__ import annotations
 
 import json
 from collections import Counter
+from collections.abc import Sequence
 from dataclasses import asdict
 from pathlib import Path
-from typing import Any, Sequence
 from xml.sax.saxutils import escape
 
 from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER, Shape, array_size
@@ -45,7 +45,7 @@ def build_report(
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
     triage: str,
-) -> dict[str, Any]:
+) -> dict[str, object]:
     """Assemble the JSON-serializable report for one pipeline run."""
     passed = all(finding["status"] == "PASS" for finding in findings)
     layer_counts = Counter(shape["layer"] for shape in shapes)
@@ -76,7 +76,7 @@ def write_report(
     """Write the JSON report, creating parent directories if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
     report = build_report(cfg, rules, current_limits, shapes, findings, triage)
-    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    _ = path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return path
 
 
@@ -194,12 +194,12 @@ def render_svg(cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> str:
         '<?xml version="1.0" encoding="UTF-8"?>',
         (
             f'<svg xmlns="http://www.w3.org/2000/svg" width="{canvas_w:.0f}" '
-            f'height="{canvas_h:.0f}" viewBox="0 0 {canvas_w:.2f} {canvas_h:.2f}">'
+            + f'height="{canvas_h:.0f}" viewBox="0 0 {canvas_w:.2f} {canvas_h:.2f}">'
         ),
         f"  <title>Mini memory layout ({cfg.rows}x{cfg.cols})</title>",
         (
             f'  <rect x="0" y="0" width="{canvas_w:.2f}" height="{canvas_h:.2f}" '
-            'fill="#ffffff"/>'
+            + 'fill="#ffffff"/>'
         ),
     ]
 
@@ -215,10 +215,10 @@ def render_svg(cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> str:
         dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
         lines.append(
             f'  <rect data-name="{escape(shape["name"])}" '
-            f'data-layer="{escape(shape["layer"])}" '
-            f'x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" '
-            f'fill="{fill}" fill-opacity="0.75" stroke="{stroke}" '
-            f'stroke-width="1"{dash_attr}/>'
+            + f'data-layer="{escape(shape["layer"])}" '
+            + f'x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" '
+            + f'fill="{fill}" fill-opacity="0.75" stroke="{stroke}" '
+            + f'stroke-width="1"{dash_attr}/>'
         )
         if shape["layer"] != BITCELL_LAYER:
             metal_rects.append((shape, x, y, w, h))
@@ -232,16 +232,16 @@ def render_svg(cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> str:
             label_x, label_y = x + 5.0, y + h / 2.0
             lines.append(
                 f'  <text x="{label_x:.2f}" y="{label_y:.2f}" '
-                f'font-family="monospace" font-size="{size}" fill="#1f2937" '
-                f'dominant-baseline="central">{label}</text>'
+                + f'font-family="monospace" font-size="{size}" fill="#1f2937" '
+                + f'dominant-baseline="central">{label}</text>'
             )
         else:
             label_x, label_y = x + w / 2.0, array_top - 6.0
             lines.append(
                 f'  <text x="{label_x:.2f}" y="{label_y:.2f}" '
-                f'transform="rotate(-90 {label_x:.2f} {label_y:.2f})" '
-                f'font-family="monospace" font-size="{size}" fill="#1f2937" '
-                f'text-anchor="start" dominant-baseline="central">{label}</text>'
+                + f'transform="rotate(-90 {label_x:.2f} {label_y:.2f})" '
+                + f'font-family="monospace" font-size="{size}" fill="#1f2937" '
+                + f'text-anchor="start" dominant-baseline="central">{label}</text>'
             )
 
     legend_y = (
@@ -257,15 +257,15 @@ def render_svg(cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> str:
             dash_attr = f' stroke-dasharray="{dash}"' if dash else ""
             lines.append(
                 f'  <rect x="{legend_x:.2f}" y="{row_y:.2f}" '
-                f'width="{_LEGEND_SWATCH:.0f}" height="{_LEGEND_SWATCH:.0f}" '
-                f'fill="{fill}" fill-opacity="0.75" stroke="{stroke}" '
-                f'stroke-width="1"{dash_attr}/>'
+                + f'width="{_LEGEND_SWATCH:.0f}" height="{_LEGEND_SWATCH:.0f}" '
+                + f'fill="{fill}" fill-opacity="0.75" stroke="{stroke}" '
+                + f'stroke-width="1"{dash_attr}/>'
             )
             lines.append(
                 f'  <text x="{legend_x + _LEGEND_TEXT_OFFSET:.2f}" '
-                f'y="{row_y + _LEGEND_SWATCH:.2f}" font-family="monospace" '
-                f'font-size="{_LEGEND_FONT_SIZE:.0f}" fill="#333333">'
-                f"{escape(label)}</text>"
+                + f'y="{row_y + _LEGEND_SWATCH:.2f}" font-family="monospace" '
+                + f'font-size="{_LEGEND_FONT_SIZE:.0f}" fill="#333333">'
+                + f"{escape(label)}</text>"
             )
             legend_x += _legend_entry_width(label) + _LEGEND_SPACING
 
@@ -276,5 +276,5 @@ def render_svg(cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> str:
 def write_svg(path: Path, cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> Path:
     """Write the SVG preview, creating parent directories if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_svg(cfg, rules, shapes), encoding="utf-8")
+    _ = path.write_text(render_svg(cfg, rules, shapes), encoding="utf-8")
     return path

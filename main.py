@@ -6,6 +6,7 @@ import argparse
 import sys
 from collections import Counter
 from pathlib import Path
+from typing import cast
 
 from ai_helper import format_summary
 from builder import build
@@ -43,7 +44,7 @@ def run(
     print(f"Config: {cfg.rows} x {cfg.cols} bitcells, file={config_path}")
     print(
         f"Rules: min_width={rules.min_width}, min_spacing={rules.min_spacing}, "
-        f"file={rules_path}"
+        + f"file={rules_path}"
     )
     print(
         "Current limits: "
@@ -76,19 +77,19 @@ def run(
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Mini memory generator pipeline")
-    parser.add_argument(
+    _ = parser.add_argument(
         "--config",
         type=Path,
         default=DEFAULT_CONFIG,
         help=f"path to a JSON config (default: {DEFAULT_CONFIG.name})",
     )
-    parser.add_argument(
+    _ = parser.add_argument(
         "--rules",
         type=Path,
         default=DEFAULT_RULES,
         help=f"path to a JSON rules file (default: {DEFAULT_RULES.relative_to(Path(__file__).parent)})",
     )
-    parser.add_argument(
+    _ = parser.add_argument(
         "--current-limits",
         type=Path,
         default=DEFAULT_CURRENT_LIMITS,
@@ -97,14 +98,19 @@ def main(argv: list[str] | None = None) -> int:
             f"(default: {DEFAULT_CURRENT_LIMITS.relative_to(Path(__file__).parent)})"
         ),
     )
-    parser.add_argument(
+    _ = parser.add_argument(
         "--out-dir",
         type=Path,
         default=None,
         help="directory for report.json and layout.svg (default: outputs/<rows>x<cols>/)",
     )
     args = parser.parse_args(argv)
-    return run(args.config, args.out_dir, args.rules, args.current_limits)
+    return run(
+        cast(Path, args.config),
+        cast(Path | None, args.out_dir),
+        cast(Path, args.rules),
+        cast(Path, args.current_limits),
+    )
 
 
 if __name__ == "__main__":

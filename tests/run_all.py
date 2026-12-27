@@ -15,6 +15,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from typing import TypedDict, cast
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -24,6 +25,20 @@ from main import run  # noqa: E402
 
 TESTS_DIR = Path(__file__).resolve().parent
 _EXPECTED = {0: "PASS", 1: "FAIL", 2: "CONFIG ERROR"}
+
+
+class _Check(TypedDict):
+    rule: str
+    status: str
+
+
+class _Summary(TypedDict):
+    shape_count: int
+
+
+class _Report(TypedDict):
+    summary: _Summary
+    checks: list[_Check]
 
 
 def _expected_exit(path: Path) -> int:
@@ -43,7 +58,10 @@ def _run_case(path: Path) -> tuple[bool, str]:
 
         report_file = Path(tmp) / "report.json"
         if report_file.exists():
-            report = json.loads(report_file.read_text(encoding="utf-8"))
+            report = cast(
+                _Report,
+                json.loads(report_file.read_text(encoding="utf-8")),
+            )
             failed = [c["rule"] for c in report["checks"] if c["status"] == "FAIL"]
             total = len(report["checks"])
             shapes = report["summary"]["shape_count"]
@@ -79,7 +97,7 @@ def main() -> int:
     print(f"Config cases: {len(cases) - mismatches}/{len(cases)} matched expectations")
     print()
 
-    sys.stdout.flush()
+    _ = sys.stdout.flush()
     print("Unit tests:", flush=True)
     tests_ok = _run_unit_tests()
     print(flush=True)

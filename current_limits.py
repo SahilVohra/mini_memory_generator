@@ -6,11 +6,15 @@ import json
 import math
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any
+from typing import TypeGuard, cast
 
 from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER
 
 REQUIRED_LAYERS = (BITCELL_LAYER, WORDLINE_LAYER, BITLINE_LAYER)
+
+
+def _is_json_object(value: object) -> TypeGuard[dict[str, object]]:
+    return isinstance(value, dict)
 
 
 @dataclass(frozen=True)
@@ -20,9 +24,9 @@ class CurrentLimits:
     by_layer: dict[str, float]
 
     @classmethod
-    def from_dict(cls, data: Any) -> "CurrentLimits":
+    def from_dict(cls, data: object) -> "CurrentLimits":
         """Build CurrentLimits from a decoded JSON object, rejecting bad input early."""
-        if not isinstance(data, dict):
+        if not _is_json_object(data):
             raise ValueError("current limits must be a JSON object")
 
         missing = [layer for layer in REQUIRED_LAYERS if layer not in data]
@@ -64,7 +68,7 @@ def load_current_limits(path: str | Path) -> CurrentLimits:
         raise ValueError(f"cannot read current limits {file_path}: {exc}") from exc
 
     try:
-        data = json.loads(raw)
+        data = cast(object, json.loads(raw))
     except json.JSONDecodeError as exc:
         raise ValueError(f"invalid JSON in current limits {file_path}: {exc}") from exc
 
