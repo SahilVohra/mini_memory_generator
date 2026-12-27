@@ -1,0 +1,3022 @@
+{
+  "status": "PASS",
+  "config": {
+    "rows": 64,
+    "cols": 4,
+    "bitcell_width": 2.0,
+    "bitcell_height": 1.0,
+    "metal_width": 0.2,
+    "wordline_current": 0.0,
+    "bitline_current": 0.0
+  },
+  "rules": {
+    "min_width": 0.2,
+    "min_spacing": 0.3
+  },
+  "current_limits": {
+    "bitcell": 0.0,
+    "metal1": 1.0,
+    "metal2": 1.5
+  },
+  "summary": {
+    "shape_count": 328,
+    "layers": {
+      "bitcell": 256,
+      "metal1": 64,
+      "metal2": 8
+    }
+  },
+  "geometry": [
+    {
+      "name": "bitcell_r0_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r0_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r0_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r0_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 0.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r1_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 1.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r1_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 1.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r1_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 1.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r1_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 1.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r2_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 3.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r2_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 3.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r2_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 3.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r2_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 3.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r3_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 5.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r3_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 5.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r3_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 5.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r3_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 5.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r4_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 7.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r4_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 7.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r4_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 7.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r4_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 7.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r5_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 9.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r5_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 9.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r5_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 9.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r5_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 9.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r6_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 10.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r6_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 10.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r6_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 10.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r6_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 10.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r7_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 12.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r7_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 12.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r7_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 12.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r7_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 12.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r8_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 14.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r8_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 14.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r8_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 14.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r8_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 14.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r9_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 16.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r9_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 16.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r9_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 16.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r9_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 16.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r10_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 18.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r10_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 18.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r10_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 18.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r10_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 18.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r11_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 19.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r11_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 19.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r11_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 19.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r11_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 19.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r12_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 21.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r12_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 21.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r12_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 21.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r12_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 21.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r13_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 23.400000000000002,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r13_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 23.400000000000002,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r13_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 23.400000000000002,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r13_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 23.400000000000002,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r14_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 25.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r14_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 25.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r14_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 25.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r14_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 25.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r15_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 27.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r15_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 27.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r15_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 27.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r15_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 27.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r16_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 28.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r16_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 28.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r16_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 28.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r16_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 28.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r17_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 30.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r17_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 30.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r17_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 30.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r17_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 30.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r18_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 32.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r18_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 32.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r18_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 32.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r18_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 32.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r19_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 34.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r19_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 34.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r19_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 34.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r19_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 34.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r20_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 36.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r20_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 36.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r20_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 36.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r20_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 36.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r21_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 37.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r21_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 37.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r21_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 37.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r21_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 37.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r22_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 39.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r22_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 39.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r22_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 39.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r22_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 39.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r23_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 41.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r23_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 41.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r23_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 41.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r23_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 41.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r24_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 43.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r24_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 43.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r24_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 43.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r24_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 43.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r25_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 45.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r25_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 45.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r25_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 45.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r25_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 45.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r26_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 46.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r26_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 46.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r26_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 46.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r26_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 46.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r27_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 48.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r27_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 48.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r27_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 48.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r27_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 48.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r28_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 50.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r28_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 50.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r28_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 50.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r28_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 50.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r29_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 52.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r29_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 52.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r29_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 52.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r29_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 52.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r30_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 54.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r30_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 54.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r30_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 54.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r30_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 54.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r31_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 55.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r31_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 55.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r31_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 55.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r31_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 55.800000000000004,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r32_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 57.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r32_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 57.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r32_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 57.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r32_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 57.6,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r33_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 59.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r33_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 59.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r33_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 59.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r33_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 59.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r34_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 61.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r34_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 61.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r34_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 61.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r34_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 61.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r35_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 63.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r35_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 63.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r35_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 63.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r35_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 63.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r36_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 64.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r36_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 64.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r36_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 64.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r36_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 64.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r37_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 66.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r37_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 66.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r37_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 66.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r37_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 66.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r38_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 68.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r38_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 68.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r38_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 68.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r38_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 68.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r39_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 70.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r39_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 70.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r39_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 70.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r39_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 70.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r40_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 72.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r40_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 72.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r40_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 72.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r40_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 72.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r41_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 73.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r41_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 73.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r41_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 73.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r41_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 73.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r42_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 75.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r42_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 75.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r42_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 75.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r42_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 75.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r43_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 77.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r43_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 77.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r43_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 77.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r43_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 77.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r44_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 79.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r44_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 79.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r44_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 79.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r44_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 79.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r45_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 81.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r45_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 81.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r45_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 81.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r45_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 81.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r46_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 82.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r46_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 82.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r46_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 82.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r46_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 82.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r47_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 84.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r47_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 84.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r47_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 84.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r47_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 84.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r48_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 86.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r48_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 86.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r48_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 86.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r48_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 86.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r49_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 88.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r49_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 88.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r49_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 88.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r49_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 88.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r50_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 90.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r50_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 90.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r50_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 90.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r50_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 90.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r51_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 91.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r51_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 91.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r51_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 91.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r51_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 91.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r52_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 93.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r52_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 93.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r52_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 93.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r52_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 93.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r53_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 95.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r53_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 95.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r53_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 95.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r53_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 95.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r54_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 97.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r54_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 97.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r54_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 97.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r54_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 97.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r55_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 99.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r55_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 99.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r55_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 99.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r55_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 99.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r56_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 100.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r56_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 100.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r56_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 100.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r56_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 100.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r57_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 102.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r57_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 102.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r57_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 102.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r57_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 102.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r58_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 104.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r58_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 104.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r58_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 104.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r58_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 104.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r59_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 106.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r59_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 106.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r59_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 106.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r59_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 106.2,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r60_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 108.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r60_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 108.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r60_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 108.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r60_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 108.0,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r61_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 109.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r61_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 109.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r61_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 109.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r61_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 109.8,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r62_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 111.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r62_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 111.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r62_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 111.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r62_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 111.60000000000001,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r63_c0",
+      "layer": "bitcell",
+      "x": 0.8,
+      "y": 113.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r63_c1",
+      "layer": "bitcell",
+      "x": 4.1,
+      "y": 113.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r63_c2",
+      "layer": "bitcell",
+      "x": 7.3999999999999995,
+      "y": 113.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "bitcell_r63_c3",
+      "layer": "bitcell",
+      "x": 10.7,
+      "y": 113.4,
+      "w": 2.0,
+      "h": 1.0,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_64",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 1.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_63",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 3.0999999999999996,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_62",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 4.8999999999999995,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_61",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 6.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_60",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 8.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_59",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 10.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_58",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 12.100000000000001,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_57",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 13.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_56",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 15.700000000000001,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_55",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 17.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_54",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 19.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_53",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 21.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_52",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 22.900000000000002,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_51",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 24.700000000000003,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_50",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 26.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_49",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 28.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_48",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 30.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_47",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 31.900000000000002,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_46",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 33.699999999999996,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_45",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 35.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_44",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 37.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_43",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 39.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_42",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 40.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_41",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 42.699999999999996,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_40",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 44.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_39",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 46.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_38",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 48.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_37",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 49.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_36",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 51.699999999999996,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_35",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 53.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_34",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 55.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_33",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 57.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_32",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 58.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_31",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 60.699999999999996,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_30",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 62.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_29",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 64.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_28",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 66.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_27",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 67.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_26",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 69.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_25",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 71.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_24",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 73.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_23",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 75.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_22",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 76.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_21",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 78.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_20",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 80.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_19",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 82.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_18",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 84.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_17",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 85.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_16",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 87.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_15",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 89.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_14",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 91.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_13",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 93.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_12",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 94.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_11",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 96.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_10",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 98.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_9",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 100.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_8",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 102.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_7",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 103.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_6",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 105.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_5",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 107.5,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_4",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 109.3,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_3",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 111.1,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_2",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 112.9,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "wordline_1",
+      "layer": "metal1",
+      "x": 0.0,
+      "y": 114.7,
+      "w": 13.5,
+      "h": 0.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_1",
+      "layer": "metal2",
+      "x": 0.3,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_bar_1",
+      "layer": "metal2",
+      "x": 3.0999999999999996,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_2",
+      "layer": "metal2",
+      "x": 3.5999999999999996,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_bar_2",
+      "layer": "metal2",
+      "x": 6.3999999999999995,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_3",
+      "layer": "metal2",
+      "x": 6.8999999999999995,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_bar_3",
+      "layer": "metal2",
+      "x": 9.7,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_4",
+      "layer": "metal2",
+      "x": 10.2,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    },
+    {
+      "name": "bitline_bar_4",
+      "layer": "metal2",
+      "x": 13.0,
+      "y": 0.0,
+      "w": 0.2,
+      "h": 115.2,
+      "current": 0.0
+    }
+  ],
+  "checks": [
+    {
+      "status": "PASS",
+      "rule": "min_width",
+      "items": [],
+      "detail": "all 328 shapes are at least 0.2 wide in both axes"
+    },
+    {
+      "status": "PASS",
+      "rule": "min_spacing",
+      "items": [],
+      "detail": "all same-layer shapes are at least 0.3 apart"
+    },
+    {
+      "status": "PASS",
+      "rule": "bounds",
+      "items": [],
+      "detail": "all 328 shapes lie within the 13.5 x 115.2 array"
+    },
+    {
+      "status": "PASS",
+      "rule": "overlap",
+      "items": [],
+      "detail": "no same-layer shapes overlap"
+    },
+    {
+      "status": "PASS",
+      "rule": "metal_over_bitcell",
+      "items": [],
+      "detail": "no metal lies inside any bitcell footprint"
+    },
+    {
+      "status": "PASS",
+      "rule": "max_current_per_width",
+      "items": [],
+      "detail": "0 current-carrying shape(s) within per-layer current limits"
+    }
+  ],
+  "triage": "Triage summary (offline template, no LLM call):\n- All rule checks passed; no parameter changes needed."
+}

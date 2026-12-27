@@ -189,10 +189,15 @@ runs the unit tests:
 - `bad_*.json` — expected rule FAIL (exit 1), e.g. `tests/bad_width.json` and `tests/bad_current.json`
 - `invalid_*.json` — expected config error (exit 2), e.g. `tests/invalid_rule_in_config.json`
 
+Regression configs include the sample plus small/degenerate and extreme arrays
+(`grid_1x1.json`, `grid_4x8.json`, `grid_16x4.json`, `grid_16x16.json`,
+`grid_4x32.json`, and `grid_64x4.json`).
+
 `tests/test_rules.py` covers each rule's failure path with synthetic shapes,
-builder invariants (including no metal over bitcells), and config/rules/current
-limits validation. To add a regression config, drop a `grid_*.json` file into
-`tests/` and rerun `tests/run_all.py`.
+builder invariants across all valid configs (including no metal over bitcells),
+config/rules/current-limits validation, and pipeline overrides for alternate
+rules and current-limits files. To add a regression config, drop a
+`grid_*.json` file into `tests/` and rerun `tests/run_all.py`.
 
 ## Project layout
 
@@ -211,12 +216,13 @@ mini_memory_generator/
 ├── tests/
 │   ├── run_all.py
 │   ├── test_rules.py
-│   ├── grid_4x8.json / grid_16x4.json / grid_16x16.json
+│   ├── grid_1x1.json / grid_4x8.json / grid_4x32.json
+│   ├── grid_16x4.json / grid_16x16.json / grid_64x4.json
 │   ├── bad_width.json
 │   ├── bad_current.json
 │   └── invalid_rule_in_config.json
 ├── outputs/
-│   └── 4x4/ 4x8/ 16x4/ 16x16/   (report.json + layout.svg)
+│   └── 1x1/ 4x4/ 4x8/ 4x32/ 16x4/ 16x16/ 64x4/   (report.json + layout.svg)
 ├── sample_config.json
 └── mini-memory-generator-plan.md
 ```

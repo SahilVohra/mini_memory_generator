@@ -2,20 +2,51 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
+import json
 import sys
+import tempfile
 import unittest
+from collections.abc import Sequence
 from pathlib import Path
+from typing import TypedDict, cast
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER, Shape, array_size, build
-from checker import check
+from checker import Finding, check
 from config import Config, Rules, load_config, load_rules
 from current_limits import CurrentLimits, load_current_limits
+from main import run
 
 EPS = 1e-9
+
+
+class _ReportCheck(TypedDict):
+    rule: str
+    status: str
+
+
+class _Report(TypedDict):
+    rules: dict[str, float]
+    current_limits: dict[str, float]
+    checks: list[_ReportCheck]
+
+
+_RULE_CFG = Config(
+    rows=2,
+    cols=2,
+    bitcell_width=2.0,
+    bitcell_height=1.0,
+    metal_width=0.2,
+)
+_RULE_RULES = Rules(min_width=0.2, min_spacing=0.3)
+_RULE_LIMITS = CurrentLimits(
+    by_layer={"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
+)
 
 
 def _shape(
@@ -24,7 +55,7 @@ def _shape(
     return Shape(name=name, layer=layer, x=x, y=y, w=w, h=h, current=current)
 
 
-def _by_rule(findings: list) -> dict:
+def _by_rule(findings: Sequence[Finding]) -> dict[str, Finding]:
     return {finding["rule"]: finding for finding in findings}
 
 
@@ -35,26 +66,13 @@ def _overlaps(a: Shape, b: Shape) -> bool:
 
 
 class RuleFailureTests(unittest.TestCase):
-    def setUp(self) -> None:
-        self.cfg = Config(
-            rows=2,
-            cols=2,
-            bitcell_width=2.0,
-            bitcell_height=1.0,
-            metal_width=0.2,
-        )
-        self.rules = Rules(min_width=0.2, min_spacing=0.3)
-        self.limits = CurrentLimits(
-            by_layer={"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
-        )
-
     def test_min_width_failure(self) -> None:
         rules = _by_rule(
             check(
                 [_shape("thin", "metal1", 0.5, 0.5, 0.1, 0.5)],
-                self.cfg,
-                self.rules,
-                self.limits,
+                _RULE_CFG,
+                _RULE_RULES,
+                _RULE_LIMITS,
             )
         )
         self.assertEqual(rules["min_width"]["status"], "FAIL")
@@ -73,7 +91,7 @@ class RuleFailureTests(unittest.TestCase):
             _shape("a", "metal1", 0.5, 0.5, 1.0, 0.2),
             _shape("b", "metal1", 1.6, 0.5, 1.0, 0.2),  # 0.1 gap < 0.3
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        rules = _by_rule(check(shapes, _RULE_CFG, _RULE_RULES, _RULE_LIMITS))
         self.assertEqual(rules["min_spacing"]["status"], "FAIL")
         self.assertEqual(rules["min_spacing"]["items"], ["a", "b"])
         for name in (
@@ -86,13 +104,13 @@ class RuleFailureTests(unittest.TestCase):
             self.assertEqual(rules[name]["status"], "PASS", name)
 
     def test_bounds_failure(self) -> None:
-        width, _ = array_size(self.cfg, self.rules)
+        width, _ = array_size(_RULE_CFG, _RULE_RULES)
         rules = _by_rule(
             check(
                 [_shape("outside", "metal1", width, 0.5, 0.5, 0.5)],
-                self.cfg,
-                self.rules,
-                self.limits,
+                _RULE_CFG,
+                _RULE_RULES,
+                _RULE_LIMITS,
             )
         )
         self.assertEqual(rules["bounds"]["status"], "FAIL")
@@ -111,7 +129,7 @@ class RuleFailureTests(unittest.TestCase):
             _shape("a", "metal2", 0.5, 0.5, 1.0, 1.0),
             _shape("b", "metal2", 1.0, 0.5, 1.0, 1.0),
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        rules = _by_rule(check(shapes, _RULE_CFG, _RULE_RULES, _RULE_LIMITS))
         self.assertEqual(rules["overlap"]["status"], "FAIL")
         self.assertEqual(rules["overlap"]["items"], ["a", "b"])
         for name in (
@@ -128,7 +146,7 @@ class RuleFailureTests(unittest.TestCase):
             _shape("cell", BITCELL_LAYER, 1.0, 1.0, 2.0, 1.0),
             _shape("wl", WORDLINE_LAYER, 0.5, 1.5, 4.0, 0.2),
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        rules = _by_rule(check(shapes, _RULE_CFG, _RULE_RULES, _RULE_LIMITS))
         self.assertEqual(rules["metal_over_bitcell"]["status"], "FAIL")
         self.assertEqual(rules["metal_over_bitcell"]["items"], ["wl", "cell"])
         for name in ("min_width", "min_spacing", "bounds", "overlap", "max_current_per_width"):
@@ -139,7 +157,7 @@ class RuleFailureTests(unittest.TestCase):
             _shape("wl", "metal1", 0.5, 0.5, 4.0, 0.2, current=0.5),  # 2.5 per width > 1.0
             _shape("bl", "metal2", 3.0, 0.5, 0.2, 2.0, current=0.2),  # 1.0 == limit
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        rules = _by_rule(check(shapes, _RULE_CFG, _RULE_RULES, _RULE_LIMITS))
         self.assertEqual(rules["max_current_per_width"]["status"], "FAIL")
         self.assertEqual(rules["max_current_per_width"]["items"], ["wl"])
         for name in ("min_width", "min_spacing", "bounds", "overlap", "metal_over_bitcell"):
@@ -150,7 +168,7 @@ class RuleFailureTests(unittest.TestCase):
             _shape("wl", "metal1", 0.5, 0.5, 4.0, 0.2, current=0.24),  # 1.2 > 1.0
             _shape("bl", "metal2", 3.0, 0.5, 0.2, 2.0, current=0.24),  # 1.2 <= 1.5
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        rules = _by_rule(check(shapes, _RULE_CFG, _RULE_RULES, _RULE_LIMITS))
         self.assertEqual(rules["max_current_per_width"]["status"], "FAIL")
         self.assertEqual(rules["max_current_per_width"]["items"], ["wl"])
 
@@ -166,9 +184,12 @@ class BuilderPlacementTests(unittest.TestCase):
     def test_no_metal_inside_any_bitcell(self) -> None:
         configs = [
             "sample_config.json",
+            "tests/grid_1x1.json",
+            "tests/grid_4x32.json",
             "tests/grid_4x8.json",
             "tests/grid_16x4.json",
             "tests/grid_16x16.json",
+            "tests/grid_64x4.json",
         ]
         for name in configs:
             cfg, rules, _ = self._inputs(name)
@@ -245,15 +266,15 @@ class BuilderPlacementTests(unittest.TestCase):
 
 
 class InputValidationTests(unittest.TestCase):
-    VALID_CONFIG = {
+    VALID_CONFIG: dict[str, int | float] = {
         "rows": 4,
         "cols": 4,
         "bitcell_width": 2.0,
         "bitcell_height": 1.0,
         "metal_width": 0.2,
     }
-    VALID_RULES = {"min_width": 0.2, "min_spacing": 0.3}
-    VALID_LIMITS = {"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
+    VALID_RULES: dict[str, float] = {"min_width": 0.2, "min_spacing": 0.3}
+    VALID_LIMITS: dict[str, float] = {"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
 
     def test_default_rules_file_loads(self) -> None:
         rules = load_rules(ROOT / "rules" / "fake_rules.json")
@@ -268,36 +289,36 @@ class InputValidationTests(unittest.TestCase):
     def test_config_rejects_rule_fields(self) -> None:
         data = {**self.VALID_CONFIG, "min_spacing": 0.3}
         with self.assertRaises(ValueError) as ctx:
-            Config.from_dict(data)
+            _ = Config.from_dict(data)
         self.assertIn("unknown field", str(ctx.exception))
 
     def test_config_rejects_zero_rows(self) -> None:
         with self.assertRaises(ValueError):
-            Config.from_dict({**self.VALID_CONFIG, "rows": 0})
+            _ = Config.from_dict({**self.VALID_CONFIG, "rows": 0})
 
     def test_rules_reject_negative_spacing(self) -> None:
         with self.assertRaises(ValueError):
-            Rules.from_dict({**self.VALID_RULES, "min_spacing": -0.3})
+            _ = Rules.from_dict({**self.VALID_RULES, "min_spacing": -0.3})
 
     def test_rules_reject_zero_min_width(self) -> None:
         with self.assertRaises(ValueError):
-            Rules.from_dict({**self.VALID_RULES, "min_width": 0})
+            _ = Rules.from_dict({**self.VALID_RULES, "min_width": 0})
 
     def test_rules_reject_current_limit_field(self) -> None:
         with self.assertRaises(ValueError):
-            Rules.from_dict({**self.VALID_RULES, "max_current_per_width": 1.0})
+            _ = Rules.from_dict({**self.VALID_RULES, "max_current_per_width": 1.0})
 
     def test_current_limits_reject_negative_limit(self) -> None:
         with self.assertRaises(ValueError):
-            CurrentLimits.from_dict({**self.VALID_LIMITS, "metal1": -1.0})
+            _ = CurrentLimits.from_dict({**self.VALID_LIMITS, "metal1": -1.0})
 
     def test_current_limits_reject_missing_layer(self) -> None:
         with self.assertRaises(ValueError):
-            CurrentLimits.from_dict({"metal1": 1.0, "metal2": 1.5})
+            _ = CurrentLimits.from_dict({"metal1": 1.0, "metal2": 1.5})
 
     def test_current_limits_reject_unknown_layer(self) -> None:
         with self.assertRaises(ValueError):
-            CurrentLimits.from_dict({**self.VALID_LIMITS, "metal3": 1.0})
+            _ = CurrentLimits.from_dict({**self.VALID_LIMITS, "metal3": 1.0})
 
     def test_config_currents_default_to_zero(self) -> None:
         cfg = Config.from_dict(self.VALID_CONFIG)
@@ -311,8 +332,115 @@ class InputValidationTests(unittest.TestCase):
 
     def test_config_rejects_negative_current(self) -> None:
         with self.assertRaises(ValueError):
-            Config.from_dict({**self.VALID_CONFIG, "wordline_current": -0.1})
+            _ = Config.from_dict({**self.VALID_CONFIG, "wordline_current": -0.1})
+
+
+class PipelineInputTests(unittest.TestCase):
+    DEFAULT_RULES: Path = ROOT / "rules" / "fake_rules.json"
+    DEFAULT_LIMITS: Path = ROOT / "rules" / "fake_current_limits.json"
+
+    def _run_pipeline(
+        self,
+        config: Path,
+        out_dir: Path,
+        *,
+        rules: Path | None = None,
+        limits: Path | None = None,
+    ) -> tuple[int, _Report | None, str]:
+        stdout = io.StringIO()
+        stderr = io.StringIO()
+        with contextlib.redirect_stdout(stdout), contextlib.redirect_stderr(stderr):
+            code = run(
+                config,
+                out_dir,
+                rules_path=rules or self.DEFAULT_RULES,
+                current_limits_path=limits or self.DEFAULT_LIMITS,
+            )
+        report_path = out_dir / "report.json"
+        report = (
+            cast(_Report, json.loads(report_path.read_text(encoding="utf-8")))
+            if report_path.exists()
+            else None
+        )
+        return code, report, stderr.getvalue()
+
+    def test_custom_rules_are_applied(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            rules = tmp_path / "strict_rules.json"
+            _ = rules.write_text(
+                json.dumps({"min_width": 0.25, "min_spacing": 0.3}),
+                encoding="utf-8",
+            )
+            code, report, _ = self._run_pipeline(
+                ROOT / "sample_config.json", tmp_path / "out", rules=rules
+            )
+            self.assertEqual(code, 1)
+            self.assertIsNotNone(report)
+            assert report is not None
+            self.assertEqual(report["rules"], {"min_width": 0.25, "min_spacing": 0.3})
+            failed = [c["rule"] for c in report["checks"] if c["status"] == "FAIL"]
+            self.assertEqual(failed, ["min_width"])
+
+    def test_custom_current_limits_can_pass_bad_current(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            limits = tmp_path / "loose_limits.json"
+            _ = limits.write_text(
+                json.dumps({"bitcell": 0.0, "metal1": 10.0, "metal2": 10.0}),
+                encoding="utf-8",
+            )
+            code, report, _ = self._run_pipeline(
+                ROOT / "tests" / "bad_current.json", tmp_path / "out", limits=limits
+            )
+            self.assertEqual(code, 0)
+            self.assertIsNotNone(report)
+            assert report is not None
+            self.assertEqual(
+                report["current_limits"],
+                {"bitcell": 0.0, "metal1": 10.0, "metal2": 10.0},
+            )
+            self.assertTrue(all(c["status"] == "PASS" for c in report["checks"]))
+
+    def test_invalid_rules_file_exits_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            rules = tmp_path / "bad_rules.json"
+            _ = rules.write_text(json.dumps({"min_width": 0.2}), encoding="utf-8")
+            code, report, err = self._run_pipeline(
+                ROOT / "sample_config.json", tmp_path / "out", rules=rules
+            )
+            self.assertEqual(code, 2)
+            self.assertIsNone(report)
+            self.assertIn("min_spacing", err)
+
+    def test_invalid_current_limits_file_exits_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            limits = tmp_path / "bad_limits.json"
+            _ = limits.write_text(
+                json.dumps({"bitcell": 0.0, "metal1": 1.0}), encoding="utf-8"
+            )
+            code, report, err = self._run_pipeline(
+                ROOT / "sample_config.json", tmp_path / "out", limits=limits
+            )
+            self.assertEqual(code, 2)
+            self.assertIsNone(report)
+            self.assertIn("metal2", err)
+
+    def test_missing_input_files_exit_2(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            tmp_path = Path(tmp)
+            missing = tmp_path / "missing.json"
+            for kwargs in ({"rules": missing}, {"limits": missing}):
+                with self.subTest(**kwargs):
+                    code, report, err = self._run_pipeline(
+                        ROOT / "sample_config.json", tmp_path / "out", **kwargs
+                    )
+                    self.assertEqual(code, 2)
+                    self.assertIsNone(report)
+                    self.assertIn("cannot read", err)
 
 
 if __name__ == "__main__":
-    unittest.main()
+    _ = unittest.main()
