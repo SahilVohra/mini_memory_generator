@@ -21,6 +21,7 @@ from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER, Shape, array_s
 from checker import Finding, check
 from config import Config, Rules, load_config, load_rules
 from current_limits import CurrentLimits, load_current_limits
+from demo import run_demo
 from main import run
 from reporter import render_svg
 
@@ -414,6 +415,51 @@ class InputValidationTests(unittest.TestCase):
     def test_config_rejects_negative_current(self) -> None:
         with self.assertRaises(ValueError):
             _ = Config.from_dict({**self.VALID_CONFIG, "wordline_current": -0.1})
+
+
+class InteractiveDemoTests(unittest.TestCase):
+    def test_demo_prompts_rejects_bad_input_and_runs_pipeline(self) -> None:
+        answers = iter(["abc", "0", "2", "3"])
+
+        def fake_input(_prompt: str) -> str:
+            return next(answers)
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_root = Path(tmp)
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = run_demo(
+                    input_fn=fake_input,
+                    open_preview=False,
+                    out_root=out_root,
+                )
+            self.assertEqual(code, 0)
+            target = out_root / "interactive" / "2x3"
+            self.assertEqual(load_config(target / "config.json").rows, 2)
+            self.assertEqual(load_config(target / "config.json").cols, 3)
+            self.assertTrue((target / "layout.svg").exists())
+            report = cast(
+                _Report,
+                json.loads((target / "report.json").read_text(encoding="utf-8")),
+            )
+            self.assertTrue(all(c["status"] == "PASS" for c in report["checks"]))
+
+    def test_demo_defaults_work_without_interactive_input(self) -> None:
+        def eof_input(_prompt: str) -> str:
+            raise EOFError
+
+        with tempfile.TemporaryDirectory() as tmp:
+            out_root = Path(tmp)
+            with contextlib.redirect_stdout(io.StringIO()):
+                code = run_demo(
+                    input_fn=eof_input,
+                    open_preview=False,
+                    out_root=out_root,
+                )
+            self.assertEqual(code, 0)
+            target = out_root / "interactive" / "4x4"
+            self.assertEqual(load_config(target / "config.json").rows, 4)
+            self.assertEqual(load_config(target / "config.json").cols, 4)
+            self.assertTrue((target / "layout.svg").exists())
 
 
 class PipelineInputTests(unittest.TestCase):

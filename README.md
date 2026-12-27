@@ -12,7 +12,9 @@ library only; no external dependencies.
 - Deterministic pipeline: config validation → geometry builder → rule check →
   JSON report + SVG preview.
 - Swappable geometry rules and per-layer current limits.
-- Regression suite passing: **10/10 config cases** and **32/32 unit tests**.
+- Regression suite passing: **10/10 config cases** and **34/34 unit tests**.
+- Interactive demo entry point (`demo.py`) prompts for rows and columns, runs the
+  full pipeline, and opens the SVG preview.
 - Static type check clean across all Python files.
 - Fully offline: no network calls or API keys required.
 - Generated `outputs/` are local artifacts and are not tracked by Git.
@@ -44,7 +46,13 @@ Other useful commands:
 
 # Run the full regression suite (configs + unit tests)
 .venv/bin/python tests/run_all.py
+
+# Interactive demo: prompts for rows/cols, runs pipeline, opens SVG
+.venv/bin/python demo.py
 ```
+
+In VSCodium, open `demo.py` and press the **Run Python File** play button to
+launch the same interactive demo.
 
 Exit codes from `main.py`: `0` = all checks PASS, `1` = at least one rule
 check FAIL, `2` = invalid config, rules, or current-limits file.
@@ -222,6 +230,7 @@ mini_memory_generator/
 ├── checker.py
 ├── config.py
 ├── current_limits.py
+├── demo.py                      (interactive run: prompts for rows/cols)
 ├── main.py
 ├── reporter.py
 ├── rules/
