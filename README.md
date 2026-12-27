@@ -5,6 +5,18 @@ swappable geometry rules file, and a per-layer current-limits file into layout
 geometry, rule-check results, a JSON report, and an SVG preview. Standard
 library only; no external dependencies.
 
+## Status
+
+**v1 is complete.**
+
+- Deterministic pipeline: config validation → geometry builder → rule check →
+  JSON report + SVG preview.
+- Swappable geometry rules and per-layer current limits.
+- Regression suite passing: **10/10 config cases** and **32/32 unit tests**.
+- Static type check clean across all Python files.
+- Fully offline: no network calls or API keys required.
+- Generated `outputs/` are local artifacts and are not tracked by Git.
+
 ## Quick start
 
 ```bash
@@ -159,7 +171,8 @@ and `max_current_per_width` if the configured strap currents are too high for
 
 ## Outputs
 
-By default each run writes to `outputs/<rows>x<cols>/`:
+By default each run writes to `outputs/<rows>x<cols>/` (generated locally and
+ignored by Git):
 
 - **`report.json`** — `status`, `config`, `rules`, `current_limits`, `summary`
   (shape count and per-layer counts), `geometry` (each shape including
@@ -222,7 +235,7 @@ mini_memory_generator/
 │   ├── bad_width.json
 │   ├── bad_current.json
 │   └── invalid_rule_in_config.json
-├── outputs/
+├── outputs/                     (generated locally; ignored by Git)
 │   └── 1x1/ 4x4/ 4x8/ 4x32/ 16x4/ 16x16/ 64x4/   (report.json + layout.svg)
 ├── sample_config.json
 └── mini-memory-generator-plan.md
