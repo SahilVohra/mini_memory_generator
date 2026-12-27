@@ -26,14 +26,15 @@ def build(cfg: Config) -> list[Shape]:
     """Generate bitcells, wordline straps, and per-column bitline pairs.
 
     Wordlines are horizontal metal1 straps named wordline_1 .. wordline_{rows},
-    numbered from the top row down.
+    numbered from the top row down. Each wordline sits in a routing channel
+    directly above its bitcell row, outside the bitcell footprint.
     Bitlines are vertical metal2 lines named bitline_1 / bitline_bar_1 ..:
     each column owns its own pair, with bitline on the left of its bitcells
     and bitline_bar on the right, both outside the bitcell footprint.
     """
     shapes: list[Shape] = []
     pitch_x = _column_pitch(cfg)
-    pitch_y = cfg.bitcell_height + cfg.min_spacing
+    pitch_y = _row_pitch(cfg)
     edge = _edge_channel(cfg)
     array_w, array_h = array_size(cfg)
 
@@ -56,7 +57,7 @@ def build(cfg: Config) -> list[Shape]:
                 name=f"wordline_{cfg.rows - r}",
                 layer=WORDLINE_LAYER,
                 x=0.0,
-                y=r * pitch_y + (cfg.bitcell_height - cfg.metal_width) / 2,
+                y=r * pitch_y + cfg.bitcell_height + cfg.min_spacing,
                 w=array_w,
                 h=cfg.metal_width,
             )
@@ -89,7 +90,7 @@ def array_size(cfg: Config) -> tuple[float, float]:
         + cfg.cols * cfg.bitcell_width
         + (cfg.cols - 1) * _channel_width(cfg)
     )
-    height = cfg.rows * (cfg.bitcell_height + cfg.min_spacing) - cfg.min_spacing
+    height = cfg.rows * _row_pitch(cfg)
     return width, height
 
 
@@ -103,6 +104,16 @@ def _edge_channel(cfg: Config) -> float:
     return cfg.metal_width + 2 * cfg.min_spacing
 
 
+def _wordline_channel(cfg: Config) -> float:
+    """Height above a bitcell row holding one metal1 wordline + margins."""
+    return cfg.metal_width + 2 * cfg.min_spacing
+
+
 def _column_pitch(cfg: Config) -> float:
     """Bitcell width plus the routing channel before the next column."""
     return cfg.bitcell_width + _channel_width(cfg)
+
+
+def _row_pitch(cfg: Config) -> float:
+    """Bitcell height plus the wordline channel above the row."""
+    return cfg.bitcell_height + _wordline_channel(cfg)

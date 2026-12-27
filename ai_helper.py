@@ -18,6 +18,7 @@ _KNOB_HINTS = {
     "min_spacing": "increase min_spacing",
     "bounds": "check array bounds vs. generated pitch (builder-level issue)",
     "overlap": "check same-layer placement (builder-level issue) or increase spacing",
+    "metal_over_bitcell": "move wordline/bitline straps into channels outside the bitcells (builder-level issue)",
 }
 
 

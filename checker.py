@@ -6,7 +6,7 @@ from collections import defaultdict
 from itertools import combinations
 from typing import Sequence, TypedDict
 
-from builder import Shape, array_size
+from builder import BITCELL_LAYER, Shape, array_size
 from config import Config
 
 EPS = 1e-9
@@ -28,6 +28,7 @@ def check(shapes: Sequence[Shape], cfg: Config) -> list[Finding]:
         _check_min_spacing(shapes, cfg),
         _check_bounds(shapes, cfg),
         _check_overlap(shapes),
+        _check_metal_over_bitcell(shapes),
     ]
 
 
@@ -125,8 +126,7 @@ def _check_overlap(shapes: Sequence[Shape]) -> Finding:
 
     for layer, layer_shapes in by_layer.items():
         for a, b in combinations(layer_shapes, 2):
-            overlap_x = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
-            overlap_y = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
+            overlap_x, overlap_y = _rect_overlap(a, b)
             if overlap_x > EPS and overlap_y > EPS:
                 failures.append(
                     (
@@ -141,6 +141,35 @@ def _check_overlap(shapes: Sequence[Shape]) -> Finding:
         failures,
         "no same-layer shapes overlap",
     )
+
+
+def _check_metal_over_bitcell(shapes: Sequence[Shape]) -> Finding:
+    failures: list[tuple[list[str], str]] = []
+    bitcells = [shape for shape in shapes if shape["layer"] == BITCELL_LAYER]
+    metals = [shape for shape in shapes if shape["layer"] != BITCELL_LAYER]
+    for metal in metals:
+        for cell in bitcells:
+            overlap_x, overlap_y = _rect_overlap(metal, cell)
+            if overlap_x > EPS and overlap_y > EPS:
+                failures.append(
+                    (
+                        [metal["name"], cell["name"]],
+                        f"{metal['name']} overlaps {cell['name']} by "
+                        f"{_fmt(overlap_x)} x {_fmt(overlap_y)}",
+                    )
+                )
+    return _finding(
+        "metal_over_bitcell",
+        failures,
+        "no metal lies inside any bitcell footprint",
+    )
+
+
+def _rect_overlap(a: Shape, b: Shape) -> tuple[float, float]:
+    """Width and height of the intersection of two axis-aligned rectangles."""
+    overlap_x = min(a["x"] + a["w"], b["x"] + b["w"]) - max(a["x"], b["x"])
+    overlap_y = min(a["y"] + a["h"], b["y"] + b["h"]) - max(a["y"], b["y"])
+    return overlap_x, overlap_y
 
 
 def _fmt(value: float) -> str:

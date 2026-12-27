@@ -1,0 +1,8 @@
+{
+  "rows": 4,
+  "cols": 4,
+  "bitcell_width": 0.15,
+  "bitcell_height": 0.15,
+  "metal_width": 0.2,
+  "min_spacing": 0.3
+}
