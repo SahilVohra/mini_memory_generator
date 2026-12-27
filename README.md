@@ -1,0 +1,197 @@
+# Mini Memory Generator (v1)
+
+A small, deterministic Python prototype that turns a bitcell array config plus a
+swappable rules file into layout geometry, rule-check results, a JSON report,
+and an SVG preview. Standard library only; no external dependencies.
+
+## Quick start
+
+```bash
+.venv/bin/python main.py
+```
+
+By default this reads `sample_config.json` and `rules/fake_rules.json`, then
+writes `outputs/4x4/report.json` and `outputs/4x4/layout.svg`.
+
+Other useful commands:
+
+```bash
+# Run a different array config
+.venv/bin/python main.py --config tests/grid_4x8.json
+
+# Use a different rules file
+.venv/bin/python main.py --rules rules/fake_rules.json
+
+# Override the output directory (default: outputs/<rows>x<cols>/)
+.venv/bin/python main.py --config tests/grid_16x4.json --out-dir outputs/my_run
+
+# Run the full regression suite (configs + unit tests)
+.venv/bin/python tests/run_all.py
+```
+
+Exit codes from `main.py`: `0` = all checks PASS, `1` = at least one rule
+check FAIL, `2` = invalid config or rules file.
+
+## Pipeline
+
+```
+config.json + rules.json  ->  config.py  (load + validate)
+                         ->  builder.py (deterministic geometry)
+                         ->  checker.py (rule checks)
+                         ->  ai_helper.py (offline triage text)
+                         ->  reporter.py (report.json + layout.svg)
+```
+
+Each module has one job and a plain data contract, so parts can be swapped or
+tested independently.
+
+| Module | Role |
+|---|---|
+| `config.py` | Loads and validates array `Config` and `Rules` objects. |
+| `builder.py` | Builds `Shape` dicts (`name`, `layer`, `x`, `y`, `w`, `h`). |
+| `checker.py` | Runs deterministic checks; returns `Finding` dicts (`status`, `rule`, `items`, `detail`). |
+| `ai_helper.py` | Formats findings into a plain-text triage summary. Offline, no API keys. |
+| `reporter.py` | Writes `report.json` and the SVG preview. |
+| `main.py` | CLI entry point that runs the pipeline. |
+
+## Inputs
+
+### Array config (`sample_config.json`)
+
+```json
+{
+  "rows": 4,
+  "cols": 4,
+  "bitcell_width": 2.0,
+  "bitcell_height": 1.0,
+  "metal_width": 0.2
+}
+```
+
+| Field | Meaning | Validation |
+|---|---|---|
+| `rows`, `cols` | Number of bitcell rows and columns. | Positive integers. |
+| `bitcell_width`, `bitcell_height` | Size of one bitcell. | Finite numbers > 0. |
+| `metal_width` | Width of every wordline/bitline strap. | Finite number > 0. |
+
+Unknown or missing fields are rejected. Rule limits do **not** belong here.
+
+### Rules file (default: `rules/fake_rules.json`)
+
+```json
+{
+  "min_width": 0.2,
+  "min_spacing": 0.3,
+  "max_current_per_width": 1.0
+}
+```
+
+| Field | Meaning | Validation |
+|---|---|---|
+| `min_width` | Minimum width/height allowed for any shape. | Finite number > 0. |
+| `min_spacing` | Minimum same-layer spacing; also sizes routing channels. | Finite number >= 0. |
+| `max_current_per_width` | Reserved limit for the future current-density check. | Finite number > 0. |
+
+`max_current_per_width` is loaded and validated today but not yet checked
+(shapes have no `current` field yet). Because the builder sizes its channels
+from `min_spacing`, changing the rules file changes the generated layout.
+
+## Generated layout
+
+- **Bitcells** (`bitcell` layer, blue): `rows x cols` grid named `bitcell_r{r}_c{c}`.
+- **Wordlines** (`metal1`, orange): one per row, named `wordline_1` at the top
+  through `wordline_{rows}` at the bottom. Each sits in a horizontal routing
+  channel above its row, outside the bitcell footprint.
+- **Bitlines** (`metal2`, green): each column owns its own pair, placed outside
+  the bitcells — `bitline_N` on the left of column N and `bitline_bar_N` on the
+  right, both numbered from 1. No two columns share a line.
+- **No metal inside any bitcell footprint**: wordline and bitline straps live
+  only in routing channels around the cells.
+
+Array size formula (with spacing `s`, metal width `m`):
+- column width = `bitcell_width + 2*m + 3*s`
+- row pitch = `bitcell_height + m + 2*s`
+- total width = `2*(m + 2*s) + cols*bitcell_width + (cols-1)*(2*m + 3*s)`
+- total height = `rows * (bitcell_height + m + 2*s)`
+
+## Rule checks
+
+| Rule | Checks |
+|---|---|
+| `min_width` | Every shape has width and height >= `rules.min_width`. |
+| `min_spacing` | Same-layer shapes are at least `rules.min_spacing` apart (touching counts as 0). |
+| `bounds` | Every shape lies inside the computed array bounds. |
+| `overlap` | No two same-layer shapes overlap. Cross-layer crossings (wordline over bitline) are allowed. |
+| `metal_over_bitcell` | No `metal1`/`metal2` shape overlaps any bitcell footprint. |
+
+The builder derives channels from the rules, so layouts it generates pass
+`min_spacing`, `bounds`, `overlap`, and `metal_over_bitcell` by construction;
+they can fail `min_width` if bitcells or metal are smaller than `min_width`.
+Synthetic unit tests cover the failure path of every rule.
+
+## Outputs
+
+By default each run writes to `outputs/<rows>x<cols>/`:
+
+- **`report.json`** — `status`, `config`, `rules`, `summary` (shape count and
+  per-layer counts), `geometry`, `checks`, and `triage`.
+- **`layout.svg`** — a vector preview: one `<rect>` per shape with
+  `data-name` / `data-layer` attributes matching `report.json`, layer colors,
+  metal names as labels, and a legend. It is a human-viewable diagram, not an
+  EDA layout file (no GDSII/OASIS).
+
+Open the preview with `open outputs/4x4/layout.svg`. Large arrays are scaled
+down to fit the canvas, so zoom in to read labels.
+
+## Regression tests
+
+```bash
+.venv/bin/python tests/run_all.py      # config cases + unit tests
+.venv/bin/python -m unittest discover -s tests -p "test_*.py"   # unit tests only
+```
+
+`tests/run_all.py` runs `sample_config.json` and every `tests/*.json` in a
+temporary output directory, compares exit codes to filename conventions, then
+runs the unit tests:
+
+- `grid_*.json` — expected to PASS (exit 0)
+- `bad_*.json` — expected rule FAIL (exit 1), e.g. `tests/bad_width.json`
+- `invalid_*.json` — expected config error (exit 2), e.g. `tests/invalid_rule_in_config.json`
+
+`tests/test_rules.py` covers each rule's failure path with synthetic shapes,
+builder invariants (including no metal over bitcells), and config/rules
+validation. To add a regression config, drop a `grid_*.json` file into `tests/`
+and rerun `tests/run_all.py`.
+
+## Project layout
+
+```text
+mini_memory_generator/
+├── ai_helper.py
+├── builder.py
+├── checker.py
+├── config.py
+├── main.py
+├── reporter.py
+├── rules/
+│   └── fake_rules.json
+├── tests/
+│   ├── run_all.py
+│   ├── test_rules.py
+│   ├── grid_4x8.json / grid_16x4.json / grid_16x16.json
+│   ├── bad_width.json
+│   └── invalid_rule_in_config.json
+├── outputs/
+│   └── 4x4/ 4x8/ 16x4/ 16x16/   (report.json + layout.svg)
+├── sample_config.json
+└── mini-memory-generator-plan.md
+```
+
+## v1 scope and limits
+
+- No real PDK decks, GDSII/OASIS export, SPICE/EM simulation, or multi-bank
+  architecture.
+- No electrical/current-density check yet (`max_current_per_width` is staged).
+- No LLM call: triage is always the offline template in `ai_helper.py`.
+- Wordlines run over the full array width, so they cross bitlines on different
+  layers; this is intentional and permitted by the layer-aware overlap check.

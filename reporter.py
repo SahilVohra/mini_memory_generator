@@ -11,7 +11,7 @@ from xml.sax.saxutils import escape
 
 from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER, Shape, array_size
 from checker import Finding
-from config import Config
+from config import Config, Rules
 
 _LAYER_STYLE = {
     BITCELL_LAYER: ("#9ecae1", "#3182bd"),
@@ -27,6 +27,7 @@ _PX_PER_UNIT = 80.0
 
 def build_report(
     cfg: Config,
+    rules: Rules,
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
     triage: str,
@@ -37,6 +38,7 @@ def build_report(
     return {
         "status": "PASS" if passed else "FAIL",
         "config": asdict(cfg),
+        "rules": asdict(rules),
         "summary": {
             "shape_count": len(shapes),
             "layers": dict(sorted(layer_counts.items())),
@@ -50,20 +52,21 @@ def build_report(
 def write_report(
     path: Path,
     cfg: Config,
+    rules: Rules,
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
     triage: str,
 ) -> Path:
     """Write the JSON report, creating parent directories if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    report = build_report(cfg, shapes, findings, triage)
+    report = build_report(cfg, rules, shapes, findings, triage)
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return path
 
 
-def render_svg(cfg: Config, shapes: Sequence[Shape]) -> str:
+def render_svg(cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> str:
     """Render the layout as a simple, dependency-free SVG string."""
-    array_w, array_h = array_size(cfg)
+    array_w, array_h = array_size(cfg, rules)
     scale = min(_PX_PER_UNIT, _MAX_CANVAS / max(array_w, array_h))
     metal_shapes = [shape for shape in shapes if shape["layer"] != BITCELL_LAYER]
 
@@ -153,8 +156,8 @@ def render_svg(cfg: Config, shapes: Sequence[Shape]) -> str:
     return "\n".join(lines) + "\n"
 
 
-def write_svg(path: Path, cfg: Config, shapes: Sequence[Shape]) -> Path:
+def write_svg(path: Path, cfg: Config, rules: Rules, shapes: Sequence[Shape]) -> Path:
     """Write the SVG preview, creating parent directories if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(render_svg(cfg, shapes), encoding="utf-8")
+    path.write_text(render_svg(cfg, rules, shapes), encoding="utf-8")
     return path

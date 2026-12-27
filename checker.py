@@ -7,7 +7,7 @@ from itertools import combinations
 from typing import Sequence, TypedDict
 
 from builder import BITCELL_LAYER, Shape, array_size
-from config import Config
+from config import Config, Rules
 
 EPS = 1e-9
 
@@ -21,12 +21,12 @@ class Finding(TypedDict):
     detail: str
 
 
-def check(shapes: Sequence[Shape], cfg: Config) -> list[Finding]:
+def check(shapes: Sequence[Shape], cfg: Config, rules: Rules) -> list[Finding]:
     """Run all v1 rule checks and return one structured finding per rule."""
     return [
-        _check_min_width(shapes, cfg),
-        _check_min_spacing(shapes, cfg),
-        _check_bounds(shapes, cfg),
+        _check_min_width(shapes, rules),
+        _check_min_spacing(shapes, rules),
+        _check_bounds(shapes, cfg, rules),
         _check_overlap(shapes),
         _check_metal_over_bitcell(shapes),
     ]
@@ -43,9 +43,9 @@ def _finding(rule: str, failures: list[tuple[list[str], str]], ok_detail: str) -
     return Finding(status="FAIL", rule=rule, items=items, detail=detail)
 
 
-def _check_min_width(shapes: Sequence[Shape], cfg: Config) -> Finding:
+def _check_min_width(shapes: Sequence[Shape], rules: Rules) -> Finding:
     failures: list[tuple[list[str], str]] = []
-    minimum = cfg.metal_width
+    minimum = rules.min_width
     for shape in shapes:
         if shape["w"] < minimum - EPS or shape["h"] < minimum - EPS:
             failures.append(
@@ -62,9 +62,9 @@ def _check_min_width(shapes: Sequence[Shape], cfg: Config) -> Finding:
     )
 
 
-def _check_min_spacing(shapes: Sequence[Shape], cfg: Config) -> Finding:
+def _check_min_spacing(shapes: Sequence[Shape], rules: Rules) -> Finding:
     failures: list[tuple[list[str], str]] = []
-    minimum = cfg.min_spacing
+    minimum = rules.min_spacing
     by_layer: dict[str, list[Shape]] = defaultdict(list)
     for shape in shapes:
         by_layer[shape["layer"]].append(shape)
@@ -92,9 +92,9 @@ def _check_min_spacing(shapes: Sequence[Shape], cfg: Config) -> Finding:
     )
 
 
-def _check_bounds(shapes: Sequence[Shape], cfg: Config) -> Finding:
+def _check_bounds(shapes: Sequence[Shape], cfg: Config, rules: Rules) -> Finding:
     failures: list[tuple[list[str], str]] = []
-    width, height = array_size(cfg)
+    width, height = array_size(cfg, rules)
     for shape in shapes:
         inside = (
             shape["x"] >= -EPS

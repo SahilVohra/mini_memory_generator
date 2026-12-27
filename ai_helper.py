@@ -11,18 +11,18 @@ from __future__ import annotations
 from typing import Sequence
 
 from checker import Finding
-from config import Config
+from config import Config, Rules
 
 _KNOB_HINTS = {
-    "min_width": "increase metal_width (or bitcell_width / bitcell_height)",
-    "min_spacing": "increase min_spacing",
+    "min_width": "increase metal_width / bitcell sizes, or relax rules.min_width",
+    "min_spacing": "check builder channels against rules.min_spacing",
     "bounds": "check array bounds vs. generated pitch (builder-level issue)",
     "overlap": "check same-layer placement (builder-level issue) or increase spacing",
     "metal_over_bitcell": "move wordline/bitline straps into channels outside the bitcells (builder-level issue)",
 }
 
 
-def format_summary(cfg: Config, findings: Sequence[Finding]) -> str:
+def format_summary(cfg: Config, rules: Rules, findings: Sequence[Finding]) -> str:
     """Return a concise, human-readable triage summary of the check results."""
     failed = [finding for finding in findings if finding["status"] == "FAIL"]
     lines = ["Triage summary (offline template, no LLM call):"]
@@ -43,6 +43,7 @@ def format_summary(cfg: Config, findings: Sequence[Finding]) -> str:
     lines.append(
         f"- Current values: rows={cfg.rows}, cols={cfg.cols}, "
         f"bitcell={cfg.bitcell_width} x {cfg.bitcell_height}, "
-        f"metal_width={cfg.metal_width}, min_spacing={cfg.min_spacing}."
+        f"metal_width={cfg.metal_width}, min_width={rules.min_width}, "
+        f"min_spacing={rules.min_spacing}."
     )
     return "\n".join(lines)

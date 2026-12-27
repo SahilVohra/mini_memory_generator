@@ -1,4 +1,4 @@
-"""Input configuration for the mini memory generator (v1, stdlib only)."""
+"""Input config and rules-file loading/validation for the mini memory generator."""
 
 from __future__ import annotations
 
@@ -8,65 +8,88 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
 
-REQUIRED_FIELDS = (
-    "rows",
-    "cols",
-    "bitcell_width",
-    "bitcell_height",
-    "metal_width",
-    "min_spacing",
-)
+CONFIG_FIELDS = ("rows", "cols", "bitcell_width", "bitcell_height", "metal_width")
+RULE_FIELDS = ("min_width", "min_spacing", "max_current_per_width")
 
 
 @dataclass(frozen=True)
 class Config:
-    """Validated generator parameters. All lengths are in arbitrary layout units."""
+    """Array sizing parameters. All lengths are in arbitrary layout units."""
 
     rows: int
     cols: int
     bitcell_width: float
     bitcell_height: float
     metal_width: float
-    min_spacing: float
 
     @classmethod
     def from_dict(cls, data: Any) -> "Config":
         """Build a Config from a decoded JSON object, rejecting bad input early."""
-        if not isinstance(data, dict):
-            raise ValueError("config must be a JSON object")
-
-        missing = [name for name in REQUIRED_FIELDS if name not in data]
-        if missing:
-            raise ValueError(f"missing required field(s): {', '.join(missing)}")
-
-        unknown = sorted(set(data) - set(REQUIRED_FIELDS))
-        if unknown:
-            raise ValueError(f"unknown field(s): {', '.join(unknown)}")
-
+        _validate_object(data, CONFIG_FIELDS, "config")
         return cls(
             rows=_positive_int(data["rows"], "rows"),
             cols=_positive_int(data["cols"], "cols"),
             bitcell_width=_positive_float(data["bitcell_width"], "bitcell_width"),
             bitcell_height=_positive_float(data["bitcell_height"], "bitcell_height"),
             metal_width=_positive_float(data["metal_width"], "metal_width"),
+        )
+
+
+@dataclass(frozen=True)
+class Rules:
+    """Swappable design rules. max_current_per_width is reserved for current checks."""
+
+    min_width: float
+    min_spacing: float
+    max_current_per_width: float
+
+    @classmethod
+    def from_dict(cls, data: Any) -> "Rules":
+        """Build a Rules set from a decoded JSON object, rejecting bad input early."""
+        _validate_object(data, RULE_FIELDS, "rules")
+        return cls(
+            min_width=_positive_float(data["min_width"], "min_width"),
             min_spacing=_non_negative_float(data["min_spacing"], "min_spacing"),
+            max_current_per_width=_positive_float(
+                data["max_current_per_width"], "max_current_per_width"
+            ),
         )
 
 
 def load_config(path: str | Path) -> Config:
-    """Read and validate a JSON config file."""
-    config_path = Path(path)
+    """Read and validate a JSON array config file."""
+    return Config.from_dict(_load_json(path, "config"))
+
+
+def load_rules(path: str | Path) -> Rules:
+    """Read and validate a JSON rules file."""
+    return Rules.from_dict(_load_json(path, "rules"))
+
+
+def _load_json(path: str | Path, kind: str) -> Any:
+    file_path = Path(path)
     try:
-        raw = config_path.read_text(encoding="utf-8")
+        raw = file_path.read_text(encoding="utf-8")
     except OSError as exc:
-        raise ValueError(f"cannot read config {config_path}: {exc}") from exc
+        raise ValueError(f"cannot read {kind} {file_path}: {exc}") from exc
 
     try:
-        data = json.loads(raw)
+        return json.loads(raw)
     except json.JSONDecodeError as exc:
-        raise ValueError(f"invalid JSON in {config_path}: {exc}") from exc
+        raise ValueError(f"invalid JSON in {kind} {file_path}: {exc}") from exc
 
-    return Config.from_dict(data)
+
+def _validate_object(data: Any, required_fields: tuple[str, ...], kind: str) -> None:
+    if not isinstance(data, dict):
+        raise ValueError(f"{kind} must be a JSON object")
+
+    missing = [name for name in required_fields if name not in data]
+    if missing:
+        raise ValueError(f"{kind} missing required field(s): {', '.join(missing)}")
+
+    unknown = sorted(set(data) - set(required_fields))
+    if unknown:
+        raise ValueError(f"{kind} has unknown field(s): {', '.join(unknown)}")
 
 
 def _positive_int(value: Any, name: str) -> int:

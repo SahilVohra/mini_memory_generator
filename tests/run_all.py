@@ -80,7 +80,7 @@ def main() -> int:
     print()
 
     sys.stdout.flush()
-    print("Rule unit tests:", flush=True)
+    print("Unit tests:", flush=True)
     tests_ok = _run_unit_tests()
     print(flush=True)
 

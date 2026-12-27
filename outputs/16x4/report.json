@@ -5,8 +5,12 @@
     "cols": 4,
     "bitcell_width": 2.0,
     "bitcell_height": 1.0,
-    "metal_width": 0.2,
-    "min_spacing": 0.3
+    "metal_width": 0.2
+  },
+  "rules": {
+    "min_width": 0.2,
+    "min_spacing": 0.3,
+    "max_current_per_width": 1.0
   },
   "summary": {
     "shape_count": 88,
