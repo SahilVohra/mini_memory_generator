@@ -168,11 +168,14 @@ By default each run writes to `outputs/<rows>x<cols>/`:
   `current`), `checks`, and `triage`.
 - **`layout.svg`** — a vector preview: one `<rect>` per shape with
   `data-name` / `data-layer` attributes matching `report.json`, layer colors,
-  metal names as labels, and a legend. It is a human-viewable diagram, not an
-  EDA layout file (no GDSII/OASIS).
+  metal names as labels, and a legend. `bitline` and `bitline_bar` straps have
+  separate legend entries, with dashed outlines for `bitline_bar`. It is a
+  human-viewable diagram, not an EDA layout file (no GDSII/OASIS).
 
-Open the preview with `open outputs/4x4/layout.svg`. Large arrays are scaled
-down to fit the canvas, so zoom in to read labels.
+Open the preview with `open outputs/4x4/layout.svg`. Labels keep a minimum
+font size, and the legend wraps into extra rows when needed so the canvas
+always hugs the array width; large arrays are scaled to fit, so zoom in to
+read labels.
 
 ## Regression tests
 
@@ -195,9 +198,10 @@ Regression configs include the sample plus small/degenerate and extreme arrays
 
 `tests/test_rules.py` covers each rule's failure path with synthetic shapes,
 builder invariants across all valid configs (including no metal over bitcells),
-config/rules/current-limits validation, and pipeline overrides for alternate
-rules and current-limits files. To add a regression config, drop a
-`grid_*.json` file into `tests/` and rerun `tests/run_all.py`.
+SVG structure and readability checks, config/rules/current-limits validation,
+and pipeline overrides for alternate rules and current-limits files. To add a
+regression config, drop a `grid_*.json` file into `tests/` and rerun
+`tests/run_all.py`.
 
 ## Project layout
 

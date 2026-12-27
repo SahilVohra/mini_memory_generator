@@ -1,4 +1,4 @@
-"""Unit tests for checker failure paths, builder placement, and input loading."""
+"""Unit tests for checker failure paths, builder placement, SVG preview, and input loading."""
 
 from __future__ import annotations
 
@@ -11,6 +11,7 @@ import unittest
 from collections.abc import Sequence
 from pathlib import Path
 from typing import TypedDict, cast
+from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
@@ -21,6 +22,7 @@ from checker import Finding, check
 from config import Config, Rules, load_config, load_rules
 from current_limits import CurrentLimits, load_current_limits
 from main import run
+from reporter import render_svg
 
 EPS = 1e-9
 
@@ -263,6 +265,85 @@ class BuilderPlacementTests(unittest.TestCase):
             right = next(s for s in bitlines if s["name"] == f"bitline_bar_{c + 1}")
             self.assertLessEqual(left["x"] + left["w"], min(cell_xs) + EPS)
             self.assertGreaterEqual(right["x"], max(cell_xs) + cfg.bitcell_width - EPS)
+
+
+class SvgPreviewTests(unittest.TestCase):
+    @staticmethod
+    def _render(rows: int, cols: int) -> tuple[str, list[Shape]]:
+        cfg = Config(
+            rows=rows,
+            cols=cols,
+            bitcell_width=2.0,
+            bitcell_height=1.0,
+            metal_width=0.2,
+        )
+        rules = Rules(min_width=0.2, min_spacing=0.3)
+        shapes = build(cfg, rules)
+        return render_svg(cfg, rules, shapes), shapes
+
+    def test_svg_marks_bitlines_and_legend(self) -> None:
+        svg, shapes = self._render(2, 2)
+        root = ElementTree.fromstring(svg)
+        elements = list(root.iter())
+        rects = [el for el in elements if el.tag.endswith("}rect")]
+        shape_rects = [el for el in rects if "data-name" in el.attrib]
+        self.assertEqual(len(shape_rects), len(shapes))
+        by_name = {el.attrib["data-name"]: el for el in shape_rects}
+        self.assertEqual(set(by_name), {shape["name"] for shape in shapes})
+        for name, rect in by_name.items():
+            if name.startswith("bitline_bar_"):
+                self.assertIn("stroke-dasharray", rect.attrib)
+            elif name.startswith("bitline_"):
+                self.assertNotIn("stroke-dasharray", rect.attrib)
+
+        texts = [el for el in elements if el.tag.endswith("}text")]
+        labels = {el.text for el in texts}
+        self.assertIn("metal2 bitline", labels)
+        self.assertIn("metal2 bitline_bar", labels)
+        self.assertIn("bitline_bar_1", labels)
+        font_sizes = [float(el.attrib["font-size"]) for el in texts]
+        self.assertGreaterEqual(min(font_sizes), 8.0)
+
+    def test_large_svg_scales_and_keeps_legend_readable(self) -> None:
+        svg, _ = self._render(64, 4)
+        root = ElementTree.fromstring(svg)
+        width = float(root.attrib["width"])
+        height = float(root.attrib["height"])
+        texts = [el for el in root.iter() if el.tag.endswith("}text")]
+        legend_labels = ("metal2 bitline", "metal2 bitline_bar")
+        legend_nodes: dict[str, ElementTree.Element] = {}
+        for node in texts:
+            if node.text is not None and node.text in legend_labels:
+                legend_nodes[node.text] = node
+        self.assertEqual(set(legend_nodes), set(legend_labels))
+        for label, node in legend_nodes.items():
+            self.assertLessEqual(
+                float(node.attrib["x"]) + len(label) * 6.6, width
+            )
+            self.assertLessEqual(float(node.attrib["y"]), height)
+        legend_rows = {float(node.attrib["y"]) for node in legend_nodes.values()}
+        self.assertGreater(len(legend_rows), 1)
+        for node in texts:
+            self.assertGreaterEqual(float(node.attrib["font-size"]), 8.0)
+
+    def test_canvas_hugs_array_width(self) -> None:
+        for rows, cols in ((1, 1), (16, 4), (64, 4)):
+            with self.subTest(rows=rows, cols=cols):
+                svg, _ = self._render(rows, cols)
+                root = ElementTree.fromstring(svg)
+                view_w = float(root.attrib["viewBox"].split()[2])
+                shape_rects = [
+                    el
+                    for el in root.iter()
+                    if el.tag.endswith("}rect") and "data-name" in el.attrib
+                ]
+                left = min(float(el.attrib["x"]) for el in shape_rects)
+                right = max(
+                    float(el.attrib["x"]) + float(el.attrib["width"])
+                    for el in shape_rects
+                )
+                self.assertAlmostEqual(left, 24.0, places=2)
+                self.assertAlmostEqual(view_w - right, 24.0, places=2)
 
 
 class InputValidationTests(unittest.TestCase):
