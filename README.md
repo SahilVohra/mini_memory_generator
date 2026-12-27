@@ -43,7 +43,6 @@ check FAIL, `2` = invalid config, rules, or current-limits file.
 config.json + rules.json + current_limits.json  ->  config.py / current_limits.py (load + validate)
                          ->  builder.py (deterministic geometry)
                          ->  checker.py (rule checks)
-                         ->  ai_helper.py (offline triage text)
                          ->  reporter.py (report.json + layout.svg)
 ```
 
@@ -56,7 +55,6 @@ tested independently.
 | `current_limits.py` | Loads and validates per-layer `CurrentLimits`. |
 | `builder.py` | Builds `Shape` dicts (`name`, `layer`, `x`, `y`, `w`, `h`, `current`). |
 | `checker.py` | Runs deterministic checks; returns `Finding` dicts (`status`, `rule`, `items`, `detail`). |
-| `ai_helper.py` | Formats findings into a plain-text triage summary. Offline, no API keys. |
 | `reporter.py` | Writes `report.json` and the SVG preview. |
 | `main.py` | CLI entry point that runs the pipeline. |
 
@@ -165,7 +163,7 @@ By default each run writes to `outputs/<rows>x<cols>/`:
 
 - **`report.json`** — `status`, `config`, `rules`, `current_limits`, `summary`
   (shape count and per-layer counts), `geometry` (each shape including
-  `current`), `checks`, and `triage`.
+  `current`), and `checks`.
 - **`layout.svg`** — a vector preview: one `<rect>` per shape with
   `data-name` / `data-layer` attributes matching `report.json`, layer colors,
   metal names as labels, and a legend. `bitline` and `bitline_bar` straps have
@@ -207,7 +205,6 @@ regression config, drop a `grid_*.json` file into `tests/` and rerun
 
 ```text
 mini_memory_generator/
-├── ai_helper.py
 ├── builder.py
 ├── checker.py
 ├── config.py
@@ -238,6 +235,5 @@ mini_memory_generator/
 - Current checking is a simple per-strap density limit (uniform current on the
   whole wordline/bitline; bitcells carry none). There is no IR-drop or
   per-bit current distribution model yet.
-- No LLM call: triage is always the offline template in `ai_helper.py`.
 - Wordlines run over the full array width, so they cross bitlines on different
   layers; this is intentional and permitted by the layer-aware overlap check.

@@ -3017,6 +3017,5 @@
       "items": [],
       "detail": "0 current-carrying shape(s) within per-layer current limits"
     }
-  ],
-  "triage": "Triage summary (offline template, no LLM call):\n- All rule checks passed; no parameter changes needed."
+  ]
 }

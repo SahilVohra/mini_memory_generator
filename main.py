@@ -1,4 +1,4 @@
-"""Pipeline entry point: config -> builder -> checker -> ai_helper -> reporter."""
+"""Pipeline entry point: config -> builder -> checker -> reporter."""
 
 from __future__ import annotations
 
@@ -8,7 +8,6 @@ from collections import Counter
 from pathlib import Path
 from typing import cast
 
-from ai_helper import format_summary
 from builder import build
 from checker import check
 from config import load_config, load_rules
@@ -61,11 +60,8 @@ def run(
     print("Checks:")
     for finding in findings:
         print(f"  [{finding['status']}] {finding['rule']}: {finding['detail']}")
-    triage = format_summary(cfg, rules, findings)
-    print(triage)
-
     report_path = write_report(
-        target_dir / "report.json", cfg, rules, current_limits, shapes, findings, triage
+        target_dir / "report.json", cfg, rules, current_limits, shapes, findings
     )
     svg_path = write_svg(target_dir / "layout.svg", cfg, rules, shapes)
     print(f"Outputs: {report_path}, {svg_path}")

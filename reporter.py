@@ -44,7 +44,6 @@ def build_report(
     current_limits: CurrentLimits,
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
-    triage: str,
 ) -> dict[str, object]:
     """Assemble the JSON-serializable report for one pipeline run."""
     passed = all(finding["status"] == "PASS" for finding in findings)
@@ -60,7 +59,6 @@ def build_report(
         },
         "geometry": [dict(shape) for shape in shapes],
         "checks": [dict(finding) for finding in findings],
-        "triage": triage,
     }
 
 
@@ -71,11 +69,10 @@ def write_report(
     current_limits: CurrentLimits,
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
-    triage: str,
 ) -> Path:
     """Write the JSON report, creating parent directories if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    report = build_report(cfg, rules, current_limits, shapes, findings, triage)
+    report = build_report(cfg, rules, current_limits, shapes, findings)
     _ = path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return path
 
