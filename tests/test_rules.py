@@ -13,12 +13,15 @@ if str(ROOT) not in sys.path:
 from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER, Shape, array_size, build
 from checker import check
 from config import Config, Rules, load_config, load_rules
+from current_limits import CurrentLimits, load_current_limits
 
 EPS = 1e-9
 
 
-def _shape(name: str, layer: str, x: float, y: float, w: float, h: float) -> Shape:
-    return Shape(name=name, layer=layer, x=x, y=y, w=w, h=h)
+def _shape(
+    name: str, layer: str, x: float, y: float, w: float, h: float, current: float = 0.0
+) -> Shape:
+    return Shape(name=name, layer=layer, x=x, y=y, w=w, h=h, current=current)
 
 
 def _by_rule(findings: list) -> dict:
@@ -40,15 +43,29 @@ class RuleFailureTests(unittest.TestCase):
             bitcell_height=1.0,
             metal_width=0.2,
         )
-        self.rules = Rules(min_width=0.2, min_spacing=0.3, max_current_per_width=1.0)
+        self.rules = Rules(min_width=0.2, min_spacing=0.3)
+        self.limits = CurrentLimits(
+            by_layer={"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
+        )
 
     def test_min_width_failure(self) -> None:
         rules = _by_rule(
-            check([_shape("thin", "metal1", 0.5, 0.5, 0.1, 0.5)], self.cfg, self.rules)
+            check(
+                [_shape("thin", "metal1", 0.5, 0.5, 0.1, 0.5)],
+                self.cfg,
+                self.rules,
+                self.limits,
+            )
         )
         self.assertEqual(rules["min_width"]["status"], "FAIL")
         self.assertEqual(rules["min_width"]["items"], ["thin"])
-        for name in ("min_spacing", "bounds", "overlap", "metal_over_bitcell"):
+        for name in (
+            "min_spacing",
+            "bounds",
+            "overlap",
+            "metal_over_bitcell",
+            "max_current_per_width",
+        ):
             self.assertEqual(rules[name]["status"], "PASS", name)
 
     def test_min_spacing_failure(self) -> None:
@@ -56,20 +73,37 @@ class RuleFailureTests(unittest.TestCase):
             _shape("a", "metal1", 0.5, 0.5, 1.0, 0.2),
             _shape("b", "metal1", 1.6, 0.5, 1.0, 0.2),  # 0.1 gap < 0.3
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules))
+        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
         self.assertEqual(rules["min_spacing"]["status"], "FAIL")
         self.assertEqual(rules["min_spacing"]["items"], ["a", "b"])
-        for name in ("min_width", "bounds", "overlap", "metal_over_bitcell"):
+        for name in (
+            "min_width",
+            "bounds",
+            "overlap",
+            "metal_over_bitcell",
+            "max_current_per_width",
+        ):
             self.assertEqual(rules[name]["status"], "PASS", name)
 
     def test_bounds_failure(self) -> None:
         width, _ = array_size(self.cfg, self.rules)
         rules = _by_rule(
-            check([_shape("outside", "metal1", width, 0.5, 0.5, 0.5)], self.cfg, self.rules)
+            check(
+                [_shape("outside", "metal1", width, 0.5, 0.5, 0.5)],
+                self.cfg,
+                self.rules,
+                self.limits,
+            )
         )
         self.assertEqual(rules["bounds"]["status"], "FAIL")
         self.assertEqual(rules["bounds"]["items"], ["outside"])
-        for name in ("min_width", "min_spacing", "overlap", "metal_over_bitcell"):
+        for name in (
+            "min_width",
+            "min_spacing",
+            "overlap",
+            "metal_over_bitcell",
+            "max_current_per_width",
+        ):
             self.assertEqual(rules[name]["status"], "PASS", name)
 
     def test_same_layer_overlap_failure(self) -> None:
@@ -77,10 +111,16 @@ class RuleFailureTests(unittest.TestCase):
             _shape("a", "metal2", 0.5, 0.5, 1.0, 1.0),
             _shape("b", "metal2", 1.0, 0.5, 1.0, 1.0),
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules))
+        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
         self.assertEqual(rules["overlap"]["status"], "FAIL")
         self.assertEqual(rules["overlap"]["items"], ["a", "b"])
-        for name in ("min_width", "min_spacing", "bounds", "metal_over_bitcell"):
+        for name in (
+            "min_width",
+            "min_spacing",
+            "bounds",
+            "metal_over_bitcell",
+            "max_current_per_width",
+        ):
             self.assertEqual(rules[name]["status"], "PASS", name)
 
     def test_metal_over_bitcell_failure(self) -> None:
@@ -88,16 +128,40 @@ class RuleFailureTests(unittest.TestCase):
             _shape("cell", BITCELL_LAYER, 1.0, 1.0, 2.0, 1.0),
             _shape("wl", WORDLINE_LAYER, 0.5, 1.5, 4.0, 0.2),
         ]
-        rules = _by_rule(check(shapes, self.cfg, self.rules))
+        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
         self.assertEqual(rules["metal_over_bitcell"]["status"], "FAIL")
         self.assertEqual(rules["metal_over_bitcell"]["items"], ["wl", "cell"])
-        for name in ("min_width", "min_spacing", "bounds", "overlap"):
+        for name in ("min_width", "min_spacing", "bounds", "overlap", "max_current_per_width"):
             self.assertEqual(rules[name]["status"], "PASS", name)
+
+    def test_max_current_per_width_failure(self) -> None:
+        shapes = [
+            _shape("wl", "metal1", 0.5, 0.5, 4.0, 0.2, current=0.5),  # 2.5 per width > 1.0
+            _shape("bl", "metal2", 3.0, 0.5, 0.2, 2.0, current=0.2),  # 1.0 == limit
+        ]
+        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        self.assertEqual(rules["max_current_per_width"]["status"], "FAIL")
+        self.assertEqual(rules["max_current_per_width"]["items"], ["wl"])
+        for name in ("min_width", "min_spacing", "bounds", "overlap", "metal_over_bitcell"):
+            self.assertEqual(rules[name]["status"], "PASS", name)
+
+    def test_current_limit_is_per_layer(self) -> None:
+        shapes = [
+            _shape("wl", "metal1", 0.5, 0.5, 4.0, 0.2, current=0.24),  # 1.2 > 1.0
+            _shape("bl", "metal2", 3.0, 0.5, 0.2, 2.0, current=0.24),  # 1.2 <= 1.5
+        ]
+        rules = _by_rule(check(shapes, self.cfg, self.rules, self.limits))
+        self.assertEqual(rules["max_current_per_width"]["status"], "FAIL")
+        self.assertEqual(rules["max_current_per_width"]["items"], ["wl"])
 
 
 class BuilderPlacementTests(unittest.TestCase):
-    def _inputs(self, name: str) -> tuple[Config, Rules]:
-        return load_config(ROOT / name), load_rules(ROOT / "rules" / "fake_rules.json")
+    def _inputs(self, name: str) -> tuple[Config, Rules, CurrentLimits]:
+        return (
+            load_config(ROOT / name),
+            load_rules(ROOT / "rules" / "fake_rules.json"),
+            load_current_limits(ROOT / "rules" / "fake_current_limits.json"),
+        )
 
     def test_no_metal_inside_any_bitcell(self) -> None:
         configs = [
@@ -107,7 +171,7 @@ class BuilderPlacementTests(unittest.TestCase):
             "tests/grid_16x16.json",
         ]
         for name in configs:
-            cfg, rules = self._inputs(name)
+            cfg, rules, _ = self._inputs(name)
             shapes = build(cfg, rules)
             cells = [s for s in shapes if s["layer"] == BITCELL_LAYER]
             metals = [s for s in shapes if s["layer"] != BITCELL_LAYER]
@@ -119,16 +183,46 @@ class BuilderPlacementTests(unittest.TestCase):
                     )
 
     def test_layout_passes_all_checks(self) -> None:
-        cfg, rules = self._inputs("sample_config.json")
-        findings = check(build(cfg, rules), cfg, rules)
+        cfg, rules, limits = self._inputs("sample_config.json")
+        findings = check(build(cfg, rules), cfg, rules, limits)
         self.assertEqual(
             [f["rule"] for f in findings],
-            ["min_width", "min_spacing", "bounds", "overlap", "metal_over_bitcell"],
+            [
+                "min_width",
+                "min_spacing",
+                "bounds",
+                "overlap",
+                "metal_over_bitcell",
+                "max_current_per_width",
+            ],
         )
         self.assertTrue(all(f["status"] == "PASS" for f in findings))
 
+    def test_currents_assigned_from_config(self) -> None:
+        cfg = Config(
+            rows=2,
+            cols=2,
+            bitcell_width=2.0,
+            bitcell_height=1.0,
+            metal_width=0.2,
+            wordline_current=0.2,
+            bitline_current=0.1,
+        )
+        rules = Rules(min_width=0.2, min_spacing=0.3)
+        limits = CurrentLimits(
+            by_layer={"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
+        )
+        shapes = build(cfg, rules)
+        currents = {s["name"]: s["current"] for s in shapes}
+        self.assertEqual(currents["wordline_1"], 0.2)
+        self.assertEqual(currents["bitline_1"], 0.1)
+        self.assertEqual(currents["bitline_bar_1"], 0.1)
+        self.assertEqual(currents["bitcell_r0_c0"], 0.0)
+        findings = _by_rule(check(shapes, cfg, rules, limits))
+        self.assertEqual(findings["max_current_per_width"]["status"], "PASS")
+
     def test_names_and_column_pairs(self) -> None:
-        cfg, rules = self._inputs("sample_config.json")
+        cfg, rules, _ = self._inputs("sample_config.json")
         shapes = build(cfg, rules)
         wordlines = sorted(
             (s for s in shapes if s["layer"] == WORDLINE_LAYER),
@@ -158,12 +252,17 @@ class InputValidationTests(unittest.TestCase):
         "bitcell_height": 1.0,
         "metal_width": 0.2,
     }
-    VALID_RULES = {"min_width": 0.2, "min_spacing": 0.3, "max_current_per_width": 1.0}
+    VALID_RULES = {"min_width": 0.2, "min_spacing": 0.3}
+    VALID_LIMITS = {"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
 
     def test_default_rules_file_loads(self) -> None:
         rules = load_rules(ROOT / "rules" / "fake_rules.json")
+        self.assertEqual(rules, Rules(min_width=0.2, min_spacing=0.3))
+
+    def test_default_current_limits_file_loads(self) -> None:
+        limits = load_current_limits(ROOT / "rules" / "fake_current_limits.json")
         self.assertEqual(
-            rules, Rules(min_width=0.2, min_spacing=0.3, max_current_per_width=1.0)
+            limits.by_layer, {"bitcell": 0.0, "metal1": 1.0, "metal2": 1.5}
         )
 
     def test_config_rejects_rule_fields(self) -> None:
@@ -184,11 +283,35 @@ class InputValidationTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             Rules.from_dict({**self.VALID_RULES, "min_width": 0})
 
-    def test_rules_reject_missing_field(self) -> None:
-        data = dict(self.VALID_RULES)
-        del data["max_current_per_width"]
+    def test_rules_reject_current_limit_field(self) -> None:
         with self.assertRaises(ValueError):
-            Rules.from_dict(data)
+            Rules.from_dict({**self.VALID_RULES, "max_current_per_width": 1.0})
+
+    def test_current_limits_reject_negative_limit(self) -> None:
+        with self.assertRaises(ValueError):
+            CurrentLimits.from_dict({**self.VALID_LIMITS, "metal1": -1.0})
+
+    def test_current_limits_reject_missing_layer(self) -> None:
+        with self.assertRaises(ValueError):
+            CurrentLimits.from_dict({"metal1": 1.0, "metal2": 1.5})
+
+    def test_current_limits_reject_unknown_layer(self) -> None:
+        with self.assertRaises(ValueError):
+            CurrentLimits.from_dict({**self.VALID_LIMITS, "metal3": 1.0})
+
+    def test_config_currents_default_to_zero(self) -> None:
+        cfg = Config.from_dict(self.VALID_CONFIG)
+        self.assertEqual((cfg.wordline_current, cfg.bitline_current), (0.0, 0.0))
+
+    def test_config_accepts_currents(self) -> None:
+        cfg = Config.from_dict(
+            {**self.VALID_CONFIG, "wordline_current": 0.4, "bitline_current": 0.2}
+        )
+        self.assertEqual((cfg.wordline_current, cfg.bitline_current), (0.4, 0.2))
+
+    def test_config_rejects_negative_current(self) -> None:
+        with self.assertRaises(ValueError):
+            Config.from_dict({**self.VALID_CONFIG, "wordline_current": -0.1})
 
 
 if __name__ == "__main__":

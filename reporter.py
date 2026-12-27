@@ -12,6 +12,7 @@ from xml.sax.saxutils import escape
 from builder import BITCELL_LAYER, BITLINE_LAYER, WORDLINE_LAYER, Shape, array_size
 from checker import Finding
 from config import Config, Rules
+from current_limits import CurrentLimits
 
 _LAYER_STYLE = {
     BITCELL_LAYER: ("#9ecae1", "#3182bd"),
@@ -28,6 +29,7 @@ _PX_PER_UNIT = 80.0
 def build_report(
     cfg: Config,
     rules: Rules,
+    current_limits: CurrentLimits,
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
     triage: str,
@@ -39,6 +41,7 @@ def build_report(
         "status": "PASS" if passed else "FAIL",
         "config": asdict(cfg),
         "rules": asdict(rules),
+        "current_limits": dict(current_limits.by_layer),
         "summary": {
             "shape_count": len(shapes),
             "layers": dict(sorted(layer_counts.items())),
@@ -53,13 +56,14 @@ def write_report(
     path: Path,
     cfg: Config,
     rules: Rules,
+    current_limits: CurrentLimits,
     shapes: Sequence[Shape],
     findings: Sequence[Finding],
     triage: str,
 ) -> Path:
     """Write the JSON report, creating parent directories if needed."""
     path.parent.mkdir(parents=True, exist_ok=True)
-    report = build_report(cfg, rules, shapes, findings, triage)
+    report = build_report(cfg, rules, current_limits, shapes, findings, triage)
     path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     return path
 

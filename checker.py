@@ -8,6 +8,7 @@ from typing import Sequence, TypedDict
 
 from builder import BITCELL_LAYER, Shape, array_size
 from config import Config, Rules
+from current_limits import CurrentLimits
 
 EPS = 1e-9
 
@@ -21,7 +22,12 @@ class Finding(TypedDict):
     detail: str
 
 
-def check(shapes: Sequence[Shape], cfg: Config, rules: Rules) -> list[Finding]:
+def check(
+    shapes: Sequence[Shape],
+    cfg: Config,
+    rules: Rules,
+    current_limits: CurrentLimits,
+) -> list[Finding]:
     """Run all v1 rule checks and return one structured finding per rule."""
     return [
         _check_min_width(shapes, rules),
@@ -29,6 +35,7 @@ def check(shapes: Sequence[Shape], cfg: Config, rules: Rules) -> list[Finding]:
         _check_bounds(shapes, cfg, rules),
         _check_overlap(shapes),
         _check_metal_over_bitcell(shapes),
+        _check_max_current_per_width(shapes, current_limits),
     ]
 
 
@@ -162,6 +169,35 @@ def _check_metal_over_bitcell(shapes: Sequence[Shape]) -> Finding:
         "metal_over_bitcell",
         failures,
         "no metal lies inside any bitcell footprint",
+    )
+
+
+def _check_max_current_per_width(
+    shapes: Sequence[Shape], current_limits: CurrentLimits
+) -> Finding:
+    failures: list[tuple[list[str], str]] = []
+    carrying = 0
+    for shape in shapes:
+        current = shape["current"]
+        if current <= EPS:
+            continue
+        carrying += 1
+        limit = current_limits.limit_for(shape["layer"])
+        width = min(shape["w"], shape["h"])
+        density = current / width
+        if density > limit + EPS:
+            failures.append(
+                (
+                    [shape["name"]],
+                    f"{shape['name']} on {shape['layer']} carries {_fmt(current)} "
+                    f"over width {_fmt(width)} ({_fmt(density)} per width, "
+                    f"layer limit {_fmt(limit)})",
+                )
+            )
+    return _finding(
+        "max_current_per_width",
+        failures,
+        f"{carrying} current-carrying shape(s) within per-layer current limits",
     )
 
 

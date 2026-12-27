@@ -20,6 +20,7 @@ class Shape(TypedDict):
     y: float
     w: float
     h: float
+    current: float
 
 
 def build(cfg: Config, rules: Rules) -> list[Shape]:
@@ -32,6 +33,8 @@ def build(cfg: Config, rules: Rules) -> list[Shape]:
     each column owns its own pair, with bitline on the left of its bitcells
     and bitline_bar on the right, both outside the bitcell footprint.
     Channel widths come from the rules file, not the array config.
+    Bitcells carry no current; wordlines use cfg.wordline_current and
+    bitlines use cfg.bitline_current.
     """
     shapes: list[Shape] = []
     pitch_x = _column_pitch(cfg, rules)
@@ -49,6 +52,7 @@ def build(cfg: Config, rules: Rules) -> list[Shape]:
                     y=r * pitch_y,
                     w=cfg.bitcell_width,
                     h=cfg.bitcell_height,
+                    current=0.0,
                 )
             )
 
@@ -61,6 +65,7 @@ def build(cfg: Config, rules: Rules) -> list[Shape]:
                 y=r * pitch_y + cfg.bitcell_height + rules.min_spacing,
                 w=array_w,
                 h=cfg.metal_width,
+                current=cfg.wordline_current,
             )
         )
 
@@ -78,6 +83,7 @@ def build(cfg: Config, rules: Rules) -> list[Shape]:
                     y=0.0,
                     w=cfg.metal_width,
                     h=array_h,
+                    current=cfg.bitline_current,
                 )
             )
 

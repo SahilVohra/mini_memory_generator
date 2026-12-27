@@ -1,8 +1,9 @@
 # Mini Memory Generator (v1)
 
-A small, deterministic Python prototype that turns a bitcell array config plus a
-swappable rules file into layout geometry, rule-check results, a JSON report,
-and an SVG preview. Standard library only; no external dependencies.
+A small, deterministic Python prototype that turns a bitcell array config, a
+swappable geometry rules file, and a per-layer current-limits file into layout
+geometry, rule-check results, a JSON report, and an SVG preview. Standard
+library only; no external dependencies.
 
 ## Quick start
 
@@ -10,8 +11,9 @@ and an SVG preview. Standard library only; no external dependencies.
 .venv/bin/python main.py
 ```
 
-By default this reads `sample_config.json` and `rules/fake_rules.json`, then
-writes `outputs/4x4/report.json` and `outputs/4x4/layout.svg`.
+By default this reads `sample_config.json`, `rules/fake_rules.json`, and
+`rules/fake_current_limits.json`, then writes `outputs/4x4/report.json` and
+`outputs/4x4/layout.svg`.
 
 Other useful commands:
 
@@ -22,6 +24,9 @@ Other useful commands:
 # Use a different rules file
 .venv/bin/python main.py --rules rules/fake_rules.json
 
+# Use a different per-layer current-limits file
+.venv/bin/python main.py --current-limits rules/fake_current_limits.json
+
 # Override the output directory (default: outputs/<rows>x<cols>/)
 .venv/bin/python main.py --config tests/grid_16x4.json --out-dir outputs/my_run
 
@@ -30,12 +35,12 @@ Other useful commands:
 ```
 
 Exit codes from `main.py`: `0` = all checks PASS, `1` = at least one rule
-check FAIL, `2` = invalid config or rules file.
+check FAIL, `2` = invalid config, rules, or current-limits file.
 
 ## Pipeline
 
 ```
-config.json + rules.json  ->  config.py  (load + validate)
+config.json + rules.json + current_limits.json  ->  config.py / current_limits.py (load + validate)
                          ->  builder.py (deterministic geometry)
                          ->  checker.py (rule checks)
                          ->  ai_helper.py (offline triage text)
@@ -47,8 +52,9 @@ tested independently.
 
 | Module | Role |
 |---|---|
-| `config.py` | Loads and validates array `Config` and `Rules` objects. |
-| `builder.py` | Builds `Shape` dicts (`name`, `layer`, `x`, `y`, `w`, `h`). |
+| `config.py` | Loads and validates array `Config` and geometry `Rules` objects. |
+| `current_limits.py` | Loads and validates per-layer `CurrentLimits`. |
+| `builder.py` | Builds `Shape` dicts (`name`, `layer`, `x`, `y`, `w`, `h`, `current`). |
 | `checker.py` | Runs deterministic checks; returns `Finding` dicts (`status`, `rule`, `items`, `detail`). |
 | `ai_helper.py` | Formats findings into a plain-text triage summary. Offline, no API keys. |
 | `reporter.py` | Writes `report.json` and the SVG preview. |
@@ -64,7 +70,9 @@ tested independently.
   "cols": 4,
   "bitcell_width": 2.0,
   "bitcell_height": 1.0,
-  "metal_width": 0.2
+  "metal_width": 0.2,
+  "wordline_current": 0.0,
+  "bitline_current": 0.0
 }
 ```
 
@@ -73,16 +81,18 @@ tested independently.
 | `rows`, `cols` | Number of bitcell rows and columns. | Positive integers. |
 | `bitcell_width`, `bitcell_height` | Size of one bitcell. | Finite numbers > 0. |
 | `metal_width` | Width of every wordline/bitline strap. | Finite number > 0. |
+| `wordline_current` | Optional current carried by each wordline strap. | Finite number >= 0; defaults to 0. |
+| `bitline_current` | Optional current carried by each bitline / bitline_bar. | Finite number >= 0; defaults to 0. |
 
-Unknown or missing fields are rejected. Rule limits do **not** belong here.
+Unknown or missing required fields are rejected. Rule limits do **not** belong
+here. Currents are in arbitrary current units; bitcells always carry 0.
 
-### Rules file (default: `rules/fake_rules.json`)
+### Geometry rules (`rules/fake_rules.json`)
 
 ```json
 {
   "min_width": 0.2,
-  "min_spacing": 0.3,
-  "max_current_per_width": 1.0
+  "min_spacing": 0.3
 }
 ```
 
@@ -90,11 +100,26 @@ Unknown or missing fields are rejected. Rule limits do **not** belong here.
 |---|---|---|
 | `min_width` | Minimum width/height allowed for any shape. | Finite number > 0. |
 | `min_spacing` | Minimum same-layer spacing; also sizes routing channels. | Finite number >= 0. |
-| `max_current_per_width` | Reserved limit for the future current-density check. | Finite number > 0. |
 
-`max_current_per_width` is loaded and validated today but not yet checked
-(shapes have no `current` field yet). Because the builder sizes its channels
-from `min_spacing`, changing the rules file changes the generated layout.
+Because the builder sizes its channels from `min_spacing`, changing this file
+can also change the generated layout.
+
+### Current limits (`rules/fake_current_limits.json`)
+
+```json
+{
+  "bitcell": 0.0,
+  "metal1": 1.0,
+  "metal2": 1.5
+}
+```
+
+Per-layer maximum current per unit width, enforced by `max_current_per_width`
+using `current / min(width, height)` for each current-carrying strap. All three
+layers are required; each limit must be a finite number >= 0. `bitcell` is 0
+because bitcells carry no current. Use `--current-limits <path>` to swap in a
+different limits file. Current limits are intentionally not part of
+`config.py`.
 
 ## Generated layout
 
@@ -107,6 +132,9 @@ from `min_spacing`, changing the rules file changes the generated layout.
   right, both numbered from 1. No two columns share a line.
 - **No metal inside any bitcell footprint**: wordline and bitline straps live
   only in routing channels around the cells.
+- **Current**: every shape has a `current` field. Wordlines use
+  `wordline_current`, bitlines and bitline_bars use `bitline_current`, and
+  bitcells use 0.
 
 Array size formula (with spacing `s`, metal width `m`):
 - column width = `bitcell_width + 2*m + 3*s`
@@ -123,18 +151,21 @@ Array size formula (with spacing `s`, metal width `m`):
 | `bounds` | Every shape lies inside the computed array bounds. |
 | `overlap` | No two same-layer shapes overlap. Cross-layer crossings (wordline over bitline) are allowed. |
 | `metal_over_bitcell` | No `metal1`/`metal2` shape overlaps any bitcell footprint. |
+| `max_current_per_width` | For each shape with `current > 0`, `current / min(width, height)` must be <= the limit for that shape's layer from `fake_current_limits.json`. |
 
 The builder derives channels from the rules, so layouts it generates pass
-`min_spacing`, `bounds`, `overlap`, and `metal_over_bitcell` by construction;
-they can fail `min_width` if bitcells or metal are smaller than `min_width`.
-Synthetic unit tests cover the failure path of every rule.
+`min_spacing`, `bounds`, `overlap`, and `metal_over_bitcell` by construction.
+They can fail `min_width` if bitcells or metal are smaller than `min_width`,
+and `max_current_per_width` if the configured strap currents are too high for
+`metal_width`. Synthetic unit tests cover the failure path of every rule.
 
 ## Outputs
 
 By default each run writes to `outputs/<rows>x<cols>/`:
 
-- **`report.json`** — `status`, `config`, `rules`, `summary` (shape count and
-  per-layer counts), `geometry`, `checks`, and `triage`.
+- **`report.json`** — `status`, `config`, `rules`, `current_limits`, `summary`
+  (shape count and per-layer counts), `geometry` (each shape including
+  `current`), `checks`, and `triage`.
 - **`layout.svg`** — a vector preview: one `<rect>` per shape with
   `data-name` / `data-layer` attributes matching `report.json`, layer colors,
   metal names as labels, and a legend. It is a human-viewable diagram, not an
@@ -155,13 +186,13 @@ temporary output directory, compares exit codes to filename conventions, then
 runs the unit tests:
 
 - `grid_*.json` — expected to PASS (exit 0)
-- `bad_*.json` — expected rule FAIL (exit 1), e.g. `tests/bad_width.json`
+- `bad_*.json` — expected rule FAIL (exit 1), e.g. `tests/bad_width.json` and `tests/bad_current.json`
 - `invalid_*.json` — expected config error (exit 2), e.g. `tests/invalid_rule_in_config.json`
 
 `tests/test_rules.py` covers each rule's failure path with synthetic shapes,
-builder invariants (including no metal over bitcells), and config/rules
-validation. To add a regression config, drop a `grid_*.json` file into `tests/`
-and rerun `tests/run_all.py`.
+builder invariants (including no metal over bitcells), and config/rules/current
+limits validation. To add a regression config, drop a `grid_*.json` file into
+`tests/` and rerun `tests/run_all.py`.
 
 ## Project layout
 
@@ -171,15 +202,18 @@ mini_memory_generator/
 ├── builder.py
 ├── checker.py
 ├── config.py
+├── current_limits.py
 ├── main.py
 ├── reporter.py
 ├── rules/
+│   ├── fake_current_limits.json
 │   └── fake_rules.json
 ├── tests/
 │   ├── run_all.py
 │   ├── test_rules.py
 │   ├── grid_4x8.json / grid_16x4.json / grid_16x16.json
 │   ├── bad_width.json
+│   ├── bad_current.json
 │   └── invalid_rule_in_config.json
 ├── outputs/
 │   └── 4x4/ 4x8/ 16x4/ 16x16/   (report.json + layout.svg)
@@ -191,7 +225,9 @@ mini_memory_generator/
 
 - No real PDK decks, GDSII/OASIS export, SPICE/EM simulation, or multi-bank
   architecture.
-- No electrical/current-density check yet (`max_current_per_width` is staged).
+- Current checking is a simple per-strap density limit (uniform current on the
+  whole wordline/bitline; bitcells carry none). There is no IR-drop or
+  per-bit current distribution model yet.
 - No LLM call: triage is always the offline template in `ai_helper.py`.
 - Wordlines run over the full array width, so they cross bitlines on different
   layers; this is intentional and permitted by the layer-aware overlap check.

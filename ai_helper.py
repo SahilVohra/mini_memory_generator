@@ -19,6 +19,7 @@ _KNOB_HINTS = {
     "bounds": "check array bounds vs. generated pitch (builder-level issue)",
     "overlap": "check same-layer placement (builder-level issue) or increase spacing",
     "metal_over_bitcell": "move wordline/bitline straps into channels outside the bitcells (builder-level issue)",
+    "max_current_per_width": "reduce wordline_current / bitline_current, increase metal_width, or adjust the layer limit in fake_current_limits.json",
 }
 
 
@@ -44,6 +45,7 @@ def format_summary(cfg: Config, rules: Rules, findings: Sequence[Finding]) -> st
         f"- Current values: rows={cfg.rows}, cols={cfg.cols}, "
         f"bitcell={cfg.bitcell_width} x {cfg.bitcell_height}, "
         f"metal_width={cfg.metal_width}, min_width={rules.min_width}, "
-        f"min_spacing={rules.min_spacing}."
+        f"min_spacing={rules.min_spacing}, wordline_current={cfg.wordline_current}, "
+        f"bitline_current={cfg.bitline_current}."
     )
     return "\n".join(lines)
